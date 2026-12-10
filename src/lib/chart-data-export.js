@@ -6,6 +6,7 @@ import { variableDirection } from './variable-arrows.js';
 import { PLANET_ORDER } from './planet-reference.js';
 import { formatTransitOffset } from './transit-time.js';
 import { dreamTypeName, dreamChannelName } from './dream-vocabulary.js';
+import { isDreamGate } from './human-design/dream-topology.js';
 
 const validGate = gate => Number.isInteger(gate) && gate >= 1 && gate <= 64;
 export function exportGateLine(value) {
@@ -32,6 +33,15 @@ export function transitExportSnapshot(activations, { date, time, offset }) {
 
 const field = (label, value) => `${t(label)}: ${value || '—'}`;
 const section = (label, lines) => `【${t(label)}】\n${lines.join('\n')}`;
+const activationLine = (id, activation) => `${planetName(id)}: ${exportGateLine(activation)}`;
+
+function selectedMoment(moment) {
+  if (!moment || !/^\d{4}-\d{2}-\d{2}$/.test(moment.date)
+    || !/^\d{2}:\d{2}:\d{2}$/.test(moment.time) || !Number.isFinite(moment.offset)) {
+    throw new TypeError('Transit timestamp unavailable');
+  }
+  return field('Selected moment', `${moment.date} ${moment.time} ${formatTransitOffset(moment.offset).replace(/^UTC/, 'GMT')}`);
+}
 
 /** One half of the sleeping design: only planets whose gate is in the sleep topology. */
 function sleepHalfLines(sleep, side) {
@@ -43,13 +53,8 @@ function sleepHalfLines(sleep, side) {
     : ['—'];
 }
 
-/**
- * The personal sleeping design only: sleep type, defined centres, complete dream
- * channels and both halves' Gate.Line activations. No moment (birth or lunar),
- * no overlay, no name and no second person — the wake chart export keeps those
- * out for the same reason.
- */
-function formatSleepSection(sleep) {
+/** Keep the time-dependent overlay separate from the personal sleeping design. */
+function formatSleepSection(sleep, overlay) {
   if (!sleep?.type || !sleep?.centers || !sleep?.gates) throw new TypeError('Sleep chart results unavailable');
   const centers = sleep.centers.definedNames || [];
   const channels = sleep.channels || [];
@@ -64,11 +69,16 @@ function formatSleepSection(sleep) {
   }));
   lines.push(t('Sleep personality'), ...sleepHalfLines(sleep, 'personality'),
     t('Sleep design'), ...sleepHalfLines(sleep, 'design'));
+  if (overlay) {
+    const active = PLANET_ORDER.filter(id => isDreamGate(overlay.activations[id]?.gate));
+    lines.push('', t('Sleep chart transit overlay'), selectedMoment(overlay),
+      ...(active.length ? active.map(id => activationLine(id, overlay.activations[id])) : [t('No dream-gate activations')]));
+  }
   return section('Sleep chart', lines);
 }
 
 /** Natal output keeps its order and format; Transit and Sleep chart are appended when asked for. */
-export function formatChartDataExport({ chart, transit = null, transitMoment = null, sleep = null }) {
+export function formatChartDataExport({ chart, transit = null, transitMoment = null, sleep = null, sleepTransit = null }) {
   if (!chart) throw new TypeError('Chart results unavailable');
   const cross = chart.incarnationCross;
   const gates = cross?.gates || [];
@@ -110,13 +120,8 @@ export function formatChartDataExport({ chart, transit = null, transitMoment = n
   parts.push(section('Planetary activations', PLANET_ORDER.map(id =>
     `${planetName(id)}: ${t('Personality')} ${exportGateLine(chart.gates?.personality?.[id])} ｜ ${t('Design')} ${exportGateLine(chart.gates?.design?.[id])}`)));
   if (transit) {
-    if (!transitMoment || !/^\d{4}-\d{2}-\d{2}$/.test(transitMoment.date)
-      || !/^\d{2}:\d{2}:\d{2}$/.test(transitMoment.time) || !Number.isFinite(transitMoment.offset)) {
-      throw new TypeError('Transit timestamp unavailable');
-    }
-    parts.push(section('Transit', [field('Selected moment', `${transitMoment.date} ${transitMoment.time} ${formatTransitOffset(transitMoment.offset).replace(/^UTC/, 'GMT')}`),
-      ...PLANET_ORDER.map(id => `${planetName(id)}: ${exportGateLine(transit[id])}`)]));
+    parts.push(section('Transit', [selectedMoment(transitMoment), ...PLANET_ORDER.map(id => activationLine(id, transit[id]))]));
   }
-  if (sleep) parts.push(formatSleepSection(sleep));
+  if (sleep) parts.push(formatSleepSection(sleep, sleepTransit));
   return parts.join('\n\n');
 }

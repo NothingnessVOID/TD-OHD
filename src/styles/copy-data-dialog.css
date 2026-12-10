@@ -25,7 +25,17 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.copy-data-retry { align-self: flex-start; }
+.copy-data-time {
+  margin: 0 0 14px;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.copy-data-time legend { margin-bottom: 6px; padding: 0; }
+.copy-data-time .tl-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
+.copy-data-time .tl-toolbar > label { grid-column: auto; width: auto; min-width: 0; }
+.copy-data-time .tl-toolbar-actions { grid-column: 1 / -1; justify-content: space-between; }
+.copy-data-time .tl-zone { overflow-wrap: anywhere; }
 .copy-data-dialog .modal-actions { margin-top: 4px; }
 @media (--phone) {
   .modal.copy-data-dialog { width: 100%; }

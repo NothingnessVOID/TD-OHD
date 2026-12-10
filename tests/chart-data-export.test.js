@@ -106,6 +106,12 @@ test('personal Sleep chart follows Transit and exports only its own structural r
   assert.match(dreamSection, /Sleep type: .+\nDefined in sleep: .+\nComplete dream channels: 5-15/);
   assert.match(dreamSection, /Dream personality\nSun: 5\.2\nDream design\nMoon: 15\.3/);
   assert.doesNotMatch(dreamSection, /Jupiter|55\.5555|2026-01-02/);
+
+  const sky = transitExportSnapshot({ sun: { gate: 57, line: 2 }, moon: { gate: 64, line: 6 } }, transitMoment);
+  const sleepOnly = formatChartDataExport({ chart, sleep, sleepTransit: sky });
+  assert.doesNotMatch(sleepOnly, /【Transit】/);
+  const overlay = sleepOnly.split('Sleep chart transit overlay\n')[1];
+  assert.equal(overlay, 'Selected moment: 2026-01-02 12:34:56 GMT+5:30\nSun: 57.2');
 });
 
 test('snapshot getter helper detaches and freezes only export fields', () => {

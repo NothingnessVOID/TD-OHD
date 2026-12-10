@@ -20,7 +20,7 @@ import { paramsToBirth, birthToParams } from './lib/share.js';
 import { configureShareMenu } from './lib/view-share.js';
 import { setupEntryView } from './views/entry.js';
 import { renderChartView, setupPanelTabs, rerenderBodygraph, refreshChartLanguage, refreshNatalFit, clearCurrentChart } from './views/chart.js';
-import { invalidateTransits, setupTransitView, renderTransits, refreshTransitLanguage, getCurrentTransitExportData, getTransitExportMoment, computeTransitExportSnapshot } from './views/transits.js';
+import { invalidateTransits, setupTransitView, renderTransits, refreshTransitLanguage, getTransitExportMoment, computeTransitExportSnapshot } from './views/transits.js';
 import { invalidateConnection, refreshConnectionPeople, setupConnectionView, renderConnectionView, compareWithGuest, rerenderConnectionGraphs, refreshConnectionLanguage } from './views/connection.js';
 import { setupTeamView, renderTeamView, refreshTeamLanguage } from './views/team.js';
 import { setupDreamView, renderDreamView, refreshDreamLanguage, invalidateDream, getDreamCopyContext, getCachedDreamExportModel, computePersonalDreamExportModel } from './views/dream.js';
@@ -50,19 +50,11 @@ let entryApi = null;
 let timelineView = null;
 let waView = null;
 const shareDataProviders = {
-  transits: getCurrentTransitExportData,
-  timeline: () => timelineView?.getCurrentTransitExportData(),
-  // Copy-data dialog (#59): one transit source per page and one personal sleep
-  // source. The dialog decides which page's moment applies; these only answer.
-  copy: {
-    transitSelection: getTransitExportMoment,
-    computeTransit: computeTransitExportSnapshot,
-    dream: {
-      state: getDreamCopyContext,
-      cachedSleep: getCachedDreamExportModel,
-      computeSleep: computePersonalDreamExportModel
-    }
-  }
+  transitMoment: getTransitExportMoment,
+  timelineMoment: () => timelineView?.getExportMoment(),
+  dreamContext: getDreamCopyContext,
+  computeTransit: computeTransitExportSnapshot,
+  getSleep: () => getCachedDreamExportModel() || computePersonalDreamExportModel(),
 };
 let localAccountUi = null;
 let initialized = false;

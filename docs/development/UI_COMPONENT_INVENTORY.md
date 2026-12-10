@@ -227,7 +227,7 @@ PR #29 布局合并：配置区默认展开，可收起为一行摘要；chip �
 
 ## 数据复制选项（Issue #59）
 
-出生图、行运、时间轴和梦境图的分享菜单共同使用 `src/lib/copy-data-dialog.js`。沿用 Operation Dialog 的标题、关闭、Escape、遮罩、焦点和滚动管理，选项说明与状态提供简中、繁中和英文。选项样式位于 `src/styles/copy-data-dialog.css`，颜色读取 Skin Token。各页面通过 `view-share.js` 提供自己的快照来源，弹窗只负责准备所选数据和生成文本。确认时关闭选项窗口，并在同一次点击里经 `copyFromEntry()` 调用共享剪贴板路径。
+出生图、行运、时间轴和梦境图的分享菜单共同使用 `src/lib/copy-data-dialog.js`。沿用 Operation Dialog 的标题、关闭、Escape、遮罩、焦点和滚动管理，选项说明与状态提供简中、繁中和英文。选项样式位于 `src/styles/copy-data-dialog.css`，颜色读取 Skin Token。各页面通过 `view-share.js` 提供打开面板时的时刻初值，`mountTransitTimeControl()` 在面板内维护独立的日期、时间和 UTC 偏移。行运及睡眠图叠加共用该时刻的星历快照。确认时关闭选项窗口，并在同一次点击里经 `copyFromEntry()` 调用共享剪贴板路径。
 
 ## 剪贴板复制 / 手动复制弹窗（分支 `fix/clipboard-fallback`）
 
