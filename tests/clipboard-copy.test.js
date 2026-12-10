@@ -194,11 +194,11 @@ test('copyFromButton disables the button, blocks a second click and reports succ
 test('every share-menu copy entry routes through the shared helper', () => {
   const source = readFileSync(new URL('../src/lib/view-share.js', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /navigator\.clipboard/, 'no entry calls the async API directly');
-  assert.equal([...source.matchAll(/await copyFromEntry\(/g)].length, 3, 'the three entries share one copy path');
+  assert.equal([...source.matchAll(/await copyFromEntry\(/g)].length, 2, 'link and invite use the shared path');
+  assert.match(source, /onCopy: text => copyFromEntry\(button, text,/);
   assert.equal([...source.matchAll(/copyFromButton\(/g)].length, 1, 'that path has a single implementation');
-  // The snapshot provider may throw; it must sit inside the handler's try block,
-  // and the clipboard call may not be preceded by an await.
-  const handler = source.slice(source.indexOf("document.getElementById('copy-data')"), source.indexOf("if (view === 'chart')"));
-  assert.ok(handler.indexOf('try {') < handler.indexOf('providers[view]?.()'));
-  assert.equal(handler.indexOf('await '), handler.indexOf('await copyFromEntry('), 'nothing awaits before the copy');
+  const dialog = readFileSync(new URL('../src/lib/copy-data-dialog.js', import.meta.url), 'utf8');
+  const confirm = dialog.slice(dialog.indexOf("confirm.addEventListener('click'"));
+  assert.match(confirm, /close\('confirm'\);\s+onCopy\(text\);/);
+  assert.doesNotMatch(confirm, /\bawait\b|navigator\.clipboard/, 'confirm copies during the original click');
 });

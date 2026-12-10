@@ -5,6 +5,7 @@ import { crossName } from './content.js';
 import { variableDirection } from './variable-arrows.js';
 import { PLANET_ORDER } from './planet-reference.js';
 import { formatTransitOffset } from './transit-time.js';
+import { dreamTypeName, dreamChannelName } from './dream-vocabulary.js';
 
 const validGate = gate => Number.isInteger(gate) && gate >= 1 && gate <= 64;
 export function exportGateLine(value) {
@@ -29,10 +30,46 @@ export function transitExportSnapshot(activations, { date, time, offset }) {
   });
 }
 
-export function formatChartDataExport({ chart, transit = null, transitMoment = null }) {
+const field = (label, value) => `${t(label)}: ${value || '—'}`;
+const section = (label, lines) => `【${t(label)}】\n${lines.join('\n')}`;
+
+/** One half of the sleeping design: only planets whose gate is in the sleep topology. */
+function sleepHalfLines(sleep, side) {
+  const rows = PLANET_ORDER
+    .map(id => [id, sleep?.gates?.[side]?.[id]])
+    .filter(([, activation]) => activation);
+  return rows.length
+    ? rows.map(([id, activation]) => `${planetName(id)}: ${exportGateLine(activation)}`)
+    : ['—'];
+}
+
+/**
+ * The personal sleeping design only: sleep type, defined centres, complete dream
+ * channels and both halves' Gate.Line activations. No moment (birth or lunar),
+ * no overlay, no name and no second person — the wake chart export keeps those
+ * out for the same reason.
+ */
+function formatSleepSection(sleep) {
+  if (!sleep?.type || !sleep?.centers || !sleep?.gates) throw new TypeError('Sleep chart results unavailable');
+  const centers = sleep.centers.definedNames || [];
+  const channels = sleep.channels || [];
+  const lines = [
+    t('Sleep type: {type}', { type: dreamTypeName(sleep.type.id) || sleep.type.name || '—' }),
+    centers.length
+      ? t('Defined in sleep: {centers}', { centers: centers.map(centerName).join(' · ') })
+      : t('Nothing defined in sleep'),
+  ];
+  lines.push(t('Complete dream channels: {channels}', {
+    channels: channels.map(({ gates }) => `${gates.join('-')} · ${dreamChannelName(gates)}`).join(' / ') || '—',
+  }));
+  lines.push(t('Sleep personality'), ...sleepHalfLines(sleep, 'personality'),
+    t('Sleep design'), ...sleepHalfLines(sleep, 'design'));
+  return section('Sleep chart', lines);
+}
+
+/** Natal output keeps its order and format; Transit and Sleep chart are appended when asked for. */
+export function formatChartDataExport({ chart, transit = null, transitMoment = null, sleep = null }) {
   if (!chart) throw new TypeError('Chart results unavailable');
-  const field = (label, value) => `${t(label)}: ${value || '—'}`;
-  const section = (label, lines) => `【${t(label)}】\n${lines.join('\n')}`;
   const cross = chart.incarnationCross;
   const gates = cross?.gates || [];
   const gateCombination = gates.length === 4
@@ -80,5 +117,6 @@ export function formatChartDataExport({ chart, transit = null, transitMoment = n
     parts.push(section('Transit', [field('Selected moment', `${transitMoment.date} ${transitMoment.time} ${formatTransitOffset(transitMoment.offset).replace(/^UTC/, 'GMT')}`),
       ...PLANET_ORDER.map(id => `${planetName(id)}: ${exportGateLine(transit[id])}`)]));
   }
+  if (sleep) parts.push(formatSleepSection(sleep));
   return parts.join('\n\n');
 }

@@ -130,7 +130,8 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'share-chart', 'focus stays on the copy button');
     // The third entry exports computed chart data through the same path.
     await page.locator('#copy-data').click();
-    await waitForLabel(page, 'copy-data', 'Data copied ✓');
+    await page.locator('#copy-data-confirm').click();
+    await page.waitForFunction(async () => (await navigator.clipboard.readText()).includes('Human Design data'));
     const data = await readClipboard(page);
     assert.ok(data.includes('Human Design data') && data.includes('Generator'),
       'the chart data export reached the clipboard');
@@ -329,6 +330,26 @@ try {
     assert.equal(await buttonLabel(page, 'share-chart'), 'Link copied ✓');
     assert.deepEqual(errors, []);
     console.log('delayed rejection: manual dialog, then a fresh click copies');
+    await context.close();
+  }
+
+  // The copy options hand the same export to the manual fallback when both clipboard paths fail.
+  {
+    const context = await newContext(brokenClipboard(0));
+    const { page, errors } = await openShareMenu(context);
+    await page.locator('#copy-data').click();
+    assert.equal(await page.evaluate(() => window.__execCalls), 0, 'opening the options does not attempt a copy');
+    await page.locator('#copy-data-confirm').click();
+    const dialog = page.locator('.modal.manual-copy');
+    await dialog.waitFor();
+    const manualText = await dialog.locator('textarea.manual-copy-text').inputValue();
+    assert.match(manualText, /Human Design data/);
+    assert.doesNotMatch(manualText, /【Transit】|【Sleep chart】/);
+    await page.evaluate(() => window.__restoreExec());
+    await dialog.locator('[data-manual-retry]').click();
+    await dialog.waitFor({ state: 'detached' });
+    assert.equal(await readClipboard(page), manualText);
+    assert.deepEqual(errors, []);
     await context.close();
   }
 

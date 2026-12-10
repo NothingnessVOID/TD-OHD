@@ -1,6 +1,6 @@
 /** The header's share menu follows the visible view, not the last rendered chart. */
-import { formatChartDataExport } from './chart-data-export.js';
 import { copyFromButton, setButtonFeedback } from './clipboard.js';
+import { openCopyDataDialog } from './copy-data-dialog.js';
 import { t } from './i18n.js';
 import { birthToParams, connectionUrl, shareUrl } from './share.js';
 import { fontCssForExport } from './font-export.js';
@@ -9,6 +9,7 @@ import { getFontPreference } from './font-preference.js';
 const menu = () => document.getElementById('chart-share-menu');
 const actions = () => menu().querySelector('.chart-share-actions');
 let dismissalBound = false;
+let closeCopyDialog = null;
 
 function siteColor(token) {
   const color = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
@@ -126,20 +127,108 @@ async function copyFromEntry(button, text, { success, reset }) {
   return copied;
 }
 
+/** The first visible menu trigger, so focus never lands on the document body. */
 function focusShareTrigger(button) {
   const shareMenu = menu();
   const candidates = [button, shareMenu?.querySelector('summary'), document.getElementById('more-toggle')];
   for (const node of candidates) {
-    if (!node?.isConnected) continue;
+    if (!node?.isConnected || !node.getClientRects().length) continue;
     node.focus({ preventScroll: true });
     if (document.activeElement === node) return;
   }
 }
 
+/**
+ * The per-page facts the copy-data dialog needs, as plain accessors.
+ *
+ * Transit is resolved differently on each page, and that difference is the
+ * product: the Transits and Timeline pages export the snapshot they already
+ * rendered; the chart exports the moment the Transit page has selected, solved
+ * lazily without touching that page; the Sleep chart page exports the moment of
+ * its own control, or the Transit page's when a comparison is on screen (a
+ * composite has no overlay moment of its own). The sleep section is always the
+ * personal sleeping design, which never needs a moment.
+ */
+function copyDataOptions(view, providers) {
+  const copy = providers.copy || {};
+  const dream = copy.dream || {};
+  const rendered = typeof providers[view] === 'function' ? providers[view] : null;
+  const transitSelection = () => (typeof copy.transitSelection === 'function' ? copy.transitSelection() : null);
+  const dreamState = () => (typeof dream.state === 'function' ? dream.state() : { comparison: false, selection: null });
+  const computeTransit = selection => (typeof copy.computeTransit !== 'function' || !selection
+    ? Promise.resolve(null) : copy.computeTransit(selection));
+
+  const transit = {
+    id: 'transit',
+    domId: 'copy-data-transit',
+    titleKey: 'Transit',
+    defaultChecked: view === 'transits' || view === 'timeline',
+    note: { key: 'Uses the transit moment shown on this page.' },
+    unavailableKey: 'Transit data is not ready yet',
+    errorKey: 'Transit data could not be prepared. Retry or untick Transit.',
+    sync: null,
+    load: null,
+  };
+  if (view === 'transits' || view === 'timeline') {
+    // The rendered snapshot is the only transit this page may export: no
+    // calculation happens when copying, and a stale render yields null.
+    transit.sync = rendered ? () => rendered() : null;
+  } else if (view === 'chart') {
+    transit.note = { key: 'Uses the moment selected on the Transit page.' };
+    transit.load = async () => {
+      const selection = transitSelection();
+      const snapshot = await computeTransit(selection);
+      // The Transit page's moment moved while this solve was running.
+      if (!selection || transitSelection()?.instant !== selection.instant) return null;
+      return snapshot;
+    };
+  } else if (view === 'dream') {
+    transit.note = { key: 'Uses the moment selected on the Sleep chart page.' };
+    transit.load = async () => {
+      const before = dreamState();
+      const selection = before.comparison ? transitSelection() : before.selection;
+      const snapshot = await computeTransit(selection);
+      const after = dreamState();
+      const latest = after.comparison ? transitSelection() : after.selection;
+      if (!selection || latest?.instant !== selection.instant) return null;
+      return snapshot;
+    };
+  }
+
+  const comparison = view === 'dream' && dreamState().comparison;
+  if (comparison) {
+    transit.note = { key: 'Uses the moment selected on the Transit page; a comparison has no moment of its own.' };
+  }
+  const sleep = {
+    id: 'dream',
+    domId: 'copy-data-dream',
+    titleKey: 'Sleep chart',
+    defaultChecked: view === 'dream',
+    note: { key: 'Adds the current person’s sleep type, defined centers, complete channels and planetary Gate.Line activations.' },
+    unavailableKey: 'Sleep chart data is not ready yet.',
+    errorKey: 'Sleep chart data could not be prepared. Retry or untick Sleep chart.',
+    // A rendered model is reused when it matches the loaded chart; otherwise the
+    // personal design is solved again with no overlay and no page side effects.
+    sync: typeof dream.cachedSleep === 'function' ? () => dream.cachedSleep() : null,
+    load: typeof dream.computeSleep === 'function' ? () => dream.computeSleep() : null,
+  };
+
+  return {
+    options: [transit, sleep],
+    banner: comparison
+      ? { key: 'In comparison mode, the export covers the current person only.' }
+      : null,
+  };
+}
+
 export function configureShareMenu(view, currentData, providers = {}) {
   const birth = currentData?.birth;
   const chart = currentData?.chart;
-  const copyDataAvailable = Boolean(chart) && ['chart', 'transits', 'timeline'].includes(view);
+  const copyDataAvailable = Boolean(chart) && ['chart', 'transits', 'timeline', 'dream'].includes(view);
+  // A reconfiguration means a new page or a new chart: any export dialog left
+  // over describes data that is no longer on screen.
+  closeCopyDialog?.();
+  closeCopyDialog = null;
   bindShareMenuDismissal();
   const shareMenu = menu();
   const available = view === 'library' || Boolean(birth);
@@ -156,22 +245,17 @@ export function configureShareMenu(view, currentData, providers = {}) {
     ${view === 'chart' ? `<button id="invite-compare" class="btn-secondary btn-small">${t('Invite to compare')}</button>` : ''}`;
 
   if (copyDataAvailable) {
-    document.getElementById('copy-data').addEventListener('click', async event => {
+    document.getElementById('copy-data').addEventListener('click', event => {
       const button = event.currentTarget;
-      try {
-        // The snapshot, the export text and the clipboard call all stay inside
-        // this click: nothing here awaits before the copy is attempted.
-        const snapshot = view === 'chart' ? null : providers[view]?.();
-        if (view !== 'chart' && !snapshot) {
-          setButtonFeedback(button, 'Transit data is not ready yet', 'Copy data');
-          return;
-        }
-        // Deliberately pass only computed results, never the birth object.
-        const text = formatChartDataExport({ chart, transit: snapshot?.activations, transitMoment: snapshot });
-        await copyFromEntry(button, text, { success: 'Data copied ✓', reset: 'Copy data' });
-      } catch {
-        setButtonFeedback(button, 'Copy blocked — please try again', 'Copy data');
-      }
+      closeCopyDialog = openCopyDataDialog({
+        chart,
+        ...copyDataOptions(view, providers),
+        onCopy: text => copyFromEntry(button, text, { success: 'Data copied ✓', reset: 'Copy data' }),
+        onClose: () => {
+          closeCopyDialog = null;
+          focusShareTrigger(button);
+        },
+      });
     });
   }
 

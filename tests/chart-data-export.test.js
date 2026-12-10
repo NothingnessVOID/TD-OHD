@@ -80,6 +80,34 @@ test('Transit includes all 13 current activations and their exact timestamp', ()
   for(const id of PLANET_ORDER) assert.ok(section.includes(`${planetName(id)}: ${exportGateLine(transit[id])}`));
   assert.throws(()=>formatChartDataExport({chart:fixture(),transit}),/timestamp/);
 });
+test('personal Sleep chart follows Transit and exports only its own structural results', () => {
+  english();
+  const chart = fixture();
+  const sleep = {
+    type: { id: 'generator' },
+    centers: { definedNames: ['sacral', 'g'] },
+    channels: [{ gates: [5, 15] }],
+    gates: {
+      personality: { sun: { gate: 5, line: 2, longitude: 55.5555 } },
+      design: { moon: { gate: 15, line: 3 } },
+      transit: { jupiter: { gate: 57, line: 2 } },
+    },
+  };
+  for (const key of ['designMoment', 'solve', 'natalChart', 'transitMoment', 'comparison']) {
+    Object.defineProperty(sleep, key, { get() { throw new Error(`Unexpected export field: ${key}`); } });
+  }
+  const transit = activations();
+  const transitMoment = { date: '2026-01-02', time: '12:34:56', offset: 5.5 };
+  const existing = formatChartDataExport({ chart, transit, transitMoment });
+  const combined = formatChartDataExport({ chart, transit, transitMoment, sleep });
+  const divider = '\n\n【Sleep chart】\n';
+  const [before, dreamSection] = combined.split(divider);
+  assert.equal(before, existing);
+  assert.match(dreamSection, /Sleep type: .+\nDefined in sleep: .+\nComplete dream channels: 5-15/);
+  assert.match(dreamSection, /Dream personality\nSun: 5\.2\nDream design\nMoon: 15\.3/);
+  assert.doesNotMatch(dreamSection, /Jupiter|55\.5555|2026-01-02/);
+});
+
 test('snapshot getter helper detaches and freezes only export fields', () => {
   const data=activations();const snapshot=transitExportSnapshot(data,{date:'2026-01-02',time:'12:34:56',offset:8});
   assert.deepEqual(Object.keys(snapshot.activations.sun),['gate','line']);
