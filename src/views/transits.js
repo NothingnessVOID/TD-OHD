@@ -48,6 +48,25 @@ export function getCurrentTransitExportData() {
   if (!lastTransitResult || lastTransitResult.chart !== getCurrentChart()?.chart) return null;
   return transitExportSnapshot(lastTransitResult.overlay.transitGates, lastTransitResult);
 }
+
+/**
+ * The moment this page has selected, for the data export of another page.
+ * Reading the resolved moment never touches the widgets or starts a render.
+ */
+export function getTransitExportMoment() {
+  return currentSelection();
+}
+
+/**
+ * Waking transit activations at one resolved moment, shaped for the data export.
+ * Pure: it solves the given moment only, so a caller on another page can export
+ * the Transit page's time without switching page or changing its controls.
+ */
+export async function computeTransitExportSnapshot(selection) {
+  if (!selection || !Number.isFinite(selection.instant)) return null;
+  const activations = await sharpProvider.calculateTransitSnapshot(selection.instant);
+  return transitExportSnapshot(activations, { date: selection.date, time: selection.time, offset: selection.offset });
+}
 const graphLabels = () => {
   const translate = translator(getLocaleResources().timeline.messages);
   return Object.fromEntries(['selected', 'legend', 'natal', 'transit', 'completed', 'both', 'design', 'personality'].map(key => [key, translate(key)]));

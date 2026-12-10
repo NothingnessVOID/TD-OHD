@@ -3,5 +3,21 @@
   "Nothing has been copied yet. Select the text below and copy it, or press Copy again.": "尚未複製成功。請選取下方的文字手動複製，或點擊「再次複製」。",
   "Copy is still blocked. Select the text below and copy it manually.": "仍然無法複製。請長按或選取下方的文字手動複製。",
   "Copy again": "再次複製",
-  "Text to copy": "待複製的文字"
+  "Text to copy": "待複製的文字",
+  "Natal chart data is always included.": "出生圖資料始終包含在內。",
+  "Export time": "匯出時刻",
+  "Choose a valid export time.": "請選擇有效的匯出時刻。",
+  "Adds planetary activations at the export time.": "附加匯出時刻的星體啟動資料。",
+  "Adds the personal Sleep chart and its transit overlay at the same export time.": "附加個人睡眠圖，以及同一時刻的行運疊加。",
+  "The export sky could not be calculated. Retry or clear both options.": "無法計算該時刻的行運。可重試或取消勾選兩項。",
+  "Sleep chart transit overlay": "睡眠圖行運疊加",
+  "In comparison mode, the export covers the current person only.": "在合圖模式下，僅匯出目前人物的資料。",
+  "Excluded.": "本次不包含。",
+  "Sleep chart data could not be prepared. Retry or untick Sleep chart.": "睡眠圖資料準備失敗。可重試，或取消勾選「睡眠圖」。",
+  "Included.": "已包含。",
+  "Preparing the data…": "正在準備資料…",
+  "Natal chart data only.": "僅包含出生圖資料。",
+  "Ready to copy.": "可以複製了。",
+  "Retry": "重試",
+  "Data was not ready. Retry the option you want to include.": "資料尚未準備好。請重試要包含的選項。"
 }

@@ -494,6 +494,46 @@ function clearStatus(status) {
 }
 
 /**
+ * What the data export needs to know about this page: whether the composite is
+ * shown (its time control is hidden, so the page has no moment to read) and the
+ * moment the control did resolve. Reading it changes nothing.
+ */
+export function getDreamCopyContext() {
+  return { comparison: Boolean(pendingComparison), selection: timeControl?.getResolved() || null };
+}
+
+/**
+ * The personal sleeping design already on screen, when it still matches the
+ * loaded chart: the single design's cached model, or person A's half of a
+ * current composite. Both were solved without this export in mind but describe
+ * exactly the personal sleep chart it wants.
+ */
+export function getCachedDreamExportModel() {
+  const current = getCurrentChart();
+  if (!current) return null;
+  if (lastDream?.natalChart === current.chart) return lastDream;
+  if (pendingComparison && comparisonMatches(current) && lastComparison && samePairIsCurrent(pendingComparison)) {
+    return lastComparison.a;
+  }
+  return null;
+}
+
+/**
+ * The personal sleep design for the export, solved on demand.
+ *
+ * `transit: false` is the point: the export's sleep section carries no overlay,
+ * and no other person's design. Nothing is drawn, no status line is written and
+ * no cached model is replaced, so exporting from another page cannot disturb it.
+ */
+export async function computePersonalDreamExportModel() {
+  const current = getCurrentChart();
+  if (!current) throw new Error('Chart results unavailable');
+  const model = await computeDreamChart(current.chart, { transit: false });
+  if (current.chart !== getCurrentChart()?.chart) throw new Error('The chart changed while the sleep chart was solving');
+  return model;
+}
+
+/**
  * Render the sleep chart for the current person.
  *
  * The overlay is part of this chart by design, so opening the page always

@@ -20,10 +20,10 @@ import { paramsToBirth, birthToParams } from './lib/share.js';
 import { configureShareMenu } from './lib/view-share.js';
 import { setupEntryView } from './views/entry.js';
 import { renderChartView, setupPanelTabs, rerenderBodygraph, refreshChartLanguage, refreshNatalFit, clearCurrentChart } from './views/chart.js';
-import { invalidateTransits, setupTransitView, renderTransits, refreshTransitLanguage, getCurrentTransitExportData } from './views/transits.js';
+import { invalidateTransits, setupTransitView, renderTransits, refreshTransitLanguage, getTransitExportMoment, computeTransitExportSnapshot } from './views/transits.js';
 import { invalidateConnection, refreshConnectionPeople, setupConnectionView, renderConnectionView, compareWithGuest, rerenderConnectionGraphs, refreshConnectionLanguage } from './views/connection.js';
 import { setupTeamView, renderTeamView, refreshTeamLanguage } from './views/team.js';
-import { setupDreamView, renderDreamView, refreshDreamLanguage, invalidateDream } from './views/dream.js';
+import { setupDreamView, renderDreamView, refreshDreamLanguage, invalidateDream, getDreamCopyContext, getCachedDreamExportModel, computePersonalDreamExportModel } from './views/dream.js';
 import { mountWa } from './views/wa.js';
 import { localMode, reportSaveFailure } from './lib/local-store.js';
 import { LOCALES, t, getLocale, setLocale, onLocaleChange, translatePage, setMessage, setHtmlMessage } from './lib/i18n.js';
@@ -36,6 +36,8 @@ import { onFontPreferenceChange } from './lib/font-preference.js';
 import './styles/ui-system.css';
 // Manual-copy fallback surface; the module that renders it stays CSS-free for Node tests.
 import './styles/clipboard.css';
+// Copy-data options dialog (share menu): Skin-token styles for its own markup.
+import './styles/copy-data-dialog.css';
 
 // ==========================================
 // State
@@ -47,7 +49,13 @@ let pendingCompare = false; // a connection invite is waiting for the visitor's 
 let entryApi = null;
 let timelineView = null;
 let waView = null;
-const shareDataProviders = { transits: getCurrentTransitExportData, timeline: () => timelineView?.getCurrentTransitExportData() };
+const shareDataProviders = {
+  transitMoment: getTransitExportMoment,
+  timelineMoment: () => timelineView?.getExportMoment(),
+  dreamContext: getDreamCopyContext,
+  computeTransit: computeTransitExportSnapshot,
+  getSleep: () => getCachedDreamExportModel() || computePersonalDreamExportModel(),
+};
 let localAccountUi = null;
 let initialized = false;
 

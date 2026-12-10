@@ -64,6 +64,7 @@ const markup = (id, { showModeToggle }) => `
  * @param {object} options
  * @param {HTMLElement} options.host - container the control renders into
  * @param {string} [options.idPrefix] - element id prefix; `transit` keeps the historical ids
+ * @param {{instant:number,zone:string}|null} [options.initialMoment] - seed from an already chosen instant
  * @param {(selection: object|null) => void} [options.onChange] - resolved moment, or null when the wall time is invalid
  * @param {boolean} [options.showModeToggle] - offer the transit-only mode (Transits view only)
  * @param {(pressed: boolean) => void} [options.onModeToggle] - the mode button changed
@@ -74,6 +75,7 @@ const markup = (id, { showModeToggle }) => `
 export function mountTransitTimeControl({
   host,
   idPrefix = 'transit',
+  initialMoment = null,
   onChange = () => {},
   showModeToggle = false,
   onModeToggle = () => {}
@@ -162,9 +164,8 @@ export function mountTransitTimeControl({
    * instant actually had is handed to `resolve`, because during a fall-back the
    * wall time alone cannot say which 01:30 is now — the second one, EST.
    */
-  function setNow({ notify = true } = {}) {
-    const zone = zoneOutput.value || browserZone();
-    const observed = Math.floor(Date.now() / 1000) * 1000;
+  function setInstant(instant, zone, { notify = true } = {}) {
+    const observed = Math.floor(instant / 1000) * 1000;
     const parts = wallParts(wallFormatter(zone), observed);
     const wall = Date.parse(`${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}Z`);
     dateInput.value = `${parts.year}-${parts.month}-${parts.day}`;
@@ -172,6 +173,10 @@ export function mountTransitTimeControl({
     zoneOutput.value = zone;
     zoneOutput.textContent = zone;
     return commit({ notify, preferOffset: Number.isFinite(wall) ? (wall - observed) / HOUR : null });
+  }
+
+  function setNow(options) {
+    return setInstant(Date.now(), zoneOutput.value || browserZone(), options);
   }
 
   listen(dateInput, 'change', () => commit());
@@ -186,7 +191,11 @@ export function mountTransitTimeControl({
 
   // Seed the widgets without notifying: a host that is not on screen yet has
   // nothing to redraw, and its first render reads `getInstant()` instead.
-  setNow({ notify: false });
+  if (Number.isFinite(initialMoment?.instant) && initialMoment.zone) {
+    setInstant(initialMoment.instant, initialMoment.zone, { notify: false });
+  } else {
+    setNow({ notify: false });
+  }
 
   return {
     /** The widgets' raw values, as typed. */

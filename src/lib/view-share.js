@@ -1,6 +1,6 @@
 /** The header's share menu follows the visible view, not the last rendered chart. */
-import { formatChartDataExport } from './chart-data-export.js';
 import { copyFromButton, setButtonFeedback } from './clipboard.js';
+import { openCopyDataDialog } from './copy-data-dialog.js';
 import { t } from './i18n.js';
 import { birthToParams, connectionUrl, shareUrl } from './share.js';
 import { fontCssForExport } from './font-export.js';
@@ -9,6 +9,7 @@ import { getFontPreference } from './font-preference.js';
 const menu = () => document.getElementById('chart-share-menu');
 const actions = () => menu().querySelector('.chart-share-actions');
 let dismissalBound = false;
+let closeCopyDialog = null;
 
 function siteColor(token) {
   const color = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
@@ -126,20 +127,42 @@ async function copyFromEntry(button, text, { success, reset }) {
   return copied;
 }
 
+/** The first visible menu trigger, so focus never lands on the document body. */
 function focusShareTrigger(button) {
   const shareMenu = menu();
   const candidates = [button, shareMenu?.querySelector('summary'), document.getElementById('more-toggle')];
   for (const node of candidates) {
-    if (!node?.isConnected) continue;
+    if (!node?.isConnected || !node.getClientRects().length) continue;
     node.focus({ preventScroll: true });
     if (document.activeElement === node) return;
   }
 }
 
+/** Read the visible page once. The dialog owns all subsequent time changes. */
+function copyDataContext(view, providers) {
+  const dream = view === 'dream' ? providers.dreamContext?.() : null;
+  let initialMoment = null;
+  if (view === 'transits') initialMoment = providers.transitMoment?.();
+  if (view === 'timeline') initialMoment = providers.timelineMoment?.();
+  if (dream && !dream.comparison) initialMoment = dream.selection;
+  return {
+    initialMoment,
+    includeTransit: view === 'transits' || view === 'timeline',
+    includeSleep: view === 'dream',
+    comparison: Boolean(dream?.comparison),
+    computeTransit: providers.computeTransit,
+    getSleep: providers.getSleep,
+  };
+}
+
 export function configureShareMenu(view, currentData, providers = {}) {
   const birth = currentData?.birth;
   const chart = currentData?.chart;
-  const copyDataAvailable = Boolean(chart) && ['chart', 'transits', 'timeline'].includes(view);
+  const copyDataAvailable = Boolean(chart) && ['chart', 'transits', 'timeline', 'dream'].includes(view);
+  // A reconfiguration means a new page or a new chart: any export dialog left
+  // over describes data that is no longer on screen.
+  closeCopyDialog?.();
+  closeCopyDialog = null;
   bindShareMenuDismissal();
   const shareMenu = menu();
   const available = view === 'library' || Boolean(birth);
@@ -156,22 +179,17 @@ export function configureShareMenu(view, currentData, providers = {}) {
     ${view === 'chart' ? `<button id="invite-compare" class="btn-secondary btn-small">${t('Invite to compare')}</button>` : ''}`;
 
   if (copyDataAvailable) {
-    document.getElementById('copy-data').addEventListener('click', async event => {
+    document.getElementById('copy-data').addEventListener('click', event => {
       const button = event.currentTarget;
-      try {
-        // The snapshot, the export text and the clipboard call all stay inside
-        // this click: nothing here awaits before the copy is attempted.
-        const snapshot = view === 'chart' ? null : providers[view]?.();
-        if (view !== 'chart' && !snapshot) {
-          setButtonFeedback(button, 'Transit data is not ready yet', 'Copy data');
-          return;
-        }
-        // Deliberately pass only computed results, never the birth object.
-        const text = formatChartDataExport({ chart, transit: snapshot?.activations, transitMoment: snapshot });
-        await copyFromEntry(button, text, { success: 'Data copied ✓', reset: 'Copy data' });
-      } catch {
-        setButtonFeedback(button, 'Copy blocked — please try again', 'Copy data');
-      }
+      closeCopyDialog = openCopyDataDialog({
+        chart,
+        ...copyDataContext(view, providers),
+        onCopy: text => copyFromEntry(button, text, { success: 'Data copied ✓', reset: 'Copy data' }),
+        onClose: () => {
+          closeCopyDialog = null;
+          focusShareTrigger(button);
+        },
+      });
     });
   }
 
