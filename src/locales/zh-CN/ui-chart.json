@@ -172,21 +172,5 @@
   "Variable Transference": "动机转移",
   "When off track": "偏离时",
   "Distraction describes what can happen when a perspective moves off its correct state and attention shifts toward its paired perspective.": "这里的“分心”指的是：当原本的视角偏离正确状态时，注意力可能会转向与它对应的另一种视角。",
-  "Transference describes what can happen when a motivation moves off its correct state and shifts toward its paired motivation.": "这里的“动机转移”指的是：当原本的动机偏离正确状态时，可能会转向与它对应的另一种动机。",
-  "Natal chart data is always included.": "出生图数据始终包含在内。",
-  "Export time": "导出时刻",
-  "Choose a valid export time.": "请选择有效的导出时刻。",
-  "Adds planetary activations at the export time.": "附加导出时刻的星体激活数据。",
-  "Adds the personal Sleep chart and its transit overlay at the same export time.": "附加个人睡眠图，以及同一时刻的行运叠加。",
-  "The export sky could not be calculated. Retry or clear both options.": "无法计算该时刻的行运。可重试或取消两项勾选。",
-  "Sleep chart transit overlay": "睡眠图行运叠加",
-  "In comparison mode, the export covers the current person only.": "在合图模式下，仅导出当前人物的数据。",
-  "Excluded.": "本次不包含。",
-  "Sleep chart data could not be prepared. Retry or untick Sleep chart.": "睡眠图数据准备失败。可重试，或取消勾选「睡眠图」。",
-  "Included.": "已包含。",
-  "Preparing the data…": "正在准备数据…",
-  "Natal chart data only.": "仅包含出生图数据。",
-  "Ready to copy.": "可以复制了。",
-  "Retry": "重试",
-  "Data was not ready. Retry the option you want to include.": "数据尚未准备好。请重试要包含的选项。"
+  "Transference describes what can happen when a motivation moves off its correct state and shifts toward its paired motivation.": "这里的“动机转移”指的是：当原本的动机偏离正确状态时，可能会转向与它对应的另一种动机。"
 }
