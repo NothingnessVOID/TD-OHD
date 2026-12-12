@@ -1,7 +1,7 @@
 import { registerMessages } from './i18n.js';
 
 registerMessages('zh-CN', {
-  'Categories': '分类', 'Reference types': '类型', 'Reference authorities': '内在权威', 'Reference profiles': '人生角色', 'Reference definitions': '定义', 'Reference crosses': '化身十字', 'Reference planets': '行星',
+  'Categories': '分类', 'Reference types': '类型', 'Reference authorities': '内在权威', 'Reference profiles': '人生角色', 'Reference definitions': '定义', 'Reference crosses': '轮回交叉', 'Reference planets': '行星',
   'Reference Library': '资料库', 'Browse the original chart reference without a birth chart.': '无需出生资料，也可以查阅原有图表资料。',
   'Search reference': '搜索资料', 'Search by number or name': '按编号或名称搜索', 'All entries': '全部', 'Core concepts': '基础概念',
   'Reference centers': '能量中心', 'Reference channels': '通道', 'Reference gates': '闸门', 'Planetary Points': '行星／激活点', 'Reference circuits': '回路',
@@ -13,7 +13,7 @@ registerMessages('zh-CN', {
   'Defined and undefined': '有定义与未定义', 'Included channels ({count})': '包含通道（{count}）',
 });
 registerMessages('zh-Hant', {
-  'Categories': '分類', 'Reference types': '類型', 'Reference authorities': '內在權威', 'Reference profiles': '人生角色', 'Reference definitions': '定義', 'Reference crosses': '化身十字', 'Reference planets': '行星',
+  'Categories': '分類', 'Reference types': '類型', 'Reference authorities': '內在權威', 'Reference profiles': '人生角色', 'Reference definitions': '定義', 'Reference crosses': '輪迴交叉', 'Reference planets': '行星',
   'Reference Library': '資料庫', 'Browse the original chart reference without a birth chart.': '無須出生資料，也可以查閱原有圖表資料。',
   'Search reference': '搜尋資料', 'Search by number or name': '按編號或名稱搜尋', 'All entries': '全部', 'Core concepts': '基礎概念',
   'Reference centers': '能量中心', 'Reference channels': '通道', 'Reference gates': '閘門', 'Planetary Points': '行星／啟動點', 'Reference circuits': '迴路',

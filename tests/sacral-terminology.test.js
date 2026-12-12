@@ -4,14 +4,14 @@ import { readFileSync, readdirSync } from 'node:fs';
 import cn from '../src/lib/knowledge/content/human-design-zh-CN.js';
 import supplements from '../src/lib/reference-supplements.json' with { type: 'json' };
 
-test('simplified Chinese knowledge and reference prose use 骶骨 consistently', () => {
+test('simplified Chinese knowledge and reference prose use 荐骨 consistently', () => {
   for (const [label, content] of [['knowledge', cn], ['reference', supplements['zh-CN']]]) {
     const prose = JSON.stringify(content);
-    assert.doesNotMatch(prose, /荐骨|薦骨/, label);
-    assert.match(prose, /骶骨/, label);
+    assert.doesNotMatch(prose, /骶骨/, label);
+    assert.match(prose, /荐骨/, label);
   }
   const root = new URL('../src/locales/zh-CN/', import.meta.url);
   for (const file of readdirSync(root).filter(name => /\.(json|js)$/.test(name))) {
-    assert.doesNotMatch(readFileSync(new URL(file, root), 'utf8'), /荐骨|薦骨/, file);
+    assert.doesNotMatch(readFileSync(new URL(file, root), 'utf8'), /骶骨/, file);
   }
 });

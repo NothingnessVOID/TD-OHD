@@ -26,7 +26,7 @@ export const TYPE_PLAIN_ZH = {
 
 export const AUTHORITY_ZH = {
   "Emotional Authority": "情绪权威",
-  "Sacral Authority": "骶骨权威",
+  "Sacral Authority": "荐骨权威",
   "Splenic Authority": "直觉权威",
   "Ego Manifested Authority": "意志力显化权威",
   "Ego-Projected Authority": "意志力投射权威",
@@ -61,7 +61,7 @@ export const DEFINITION_ZH = {
 
 export const CENTER_ZH = {
   "head": {
-    "name": "头顶中心"
+    "name": "头脑中心"
   },
   "ajna": {
     "name": "逻辑中心"
@@ -73,10 +73,10 @@ export const CENTER_ZH = {
     "name": "自我中心"
   },
   "heart": {
-    "name": "意志力中心（心脏／自我）"
+    "name": "意志力中心"
   },
   "sacral": {
-    "name": "骶骨中心"
+    "name": "荐骨中心"
   },
   "spleen": {
     "name": "直觉中心（脾脏）"

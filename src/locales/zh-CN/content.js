@@ -18,7 +18,7 @@ export const GENE_KEY_DESCRIPTIONS = geneKeys;
 const adapter = createChineseReadings({
   catalog, templateSources, gates, lines, channels, hexagrams, vocabulary,
   crossAngles: { 'Right Angle': '右角', 'Left Angle': '左角', Juxtaposition: '并列' },
-  crossLabel: '化身十字之', unknown: '未知'
+  crossLabel: '轮回交叉之', unknown: '未知'
 });
 export const zhText = adapter.text;
 export const zhCross = adapter.cross;

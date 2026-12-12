@@ -1,91 +1,142 @@
 import { esc } from './format.js';
 
-/** Shared, deliberately brief planetary activation context.
- * Sources: https://jovianarchive.com/pages/human-design-dictionary
- *          https://jovianarchive.com/blogs/chart-interpretations-components/planetary-accents-in-human-design
+/** Shared planetary activation reference copy (Human Design lens).
+ * Chinese copy is curated from the local Human Design knowledge base and course materials;
+ * English preserves the upstream reference wording.
  */
 const summaries = {
-  sun: ['表达与生命力：被激活的闸门呈现太阳主题。', 'Expression and life force: the activated gate carries the Sun theme.', '表達與生命力：被啟動的閘門呈現太陽主題。'],
-  earth: ['落地与平衡：与太阳相对，支持其主题在生活中落实。', 'Grounding and balance: opposite the Sun, it anchors that theme in lived experience.', '落地與平衡：與太陽相對，支持其主題在生活中落實。'],
-  moon: ['推动力：被激活的闸门提示行动背后的驱动主题。', 'Driving force: the activated gate points to a theme behind movement and action.', '推動力：被啟動的閘門提示行動背後的驅動主題。'],
-  northNode: ['未来方向与环境：交点描述逐渐走向的生活背景。', 'Future direction and environment: this node describes a developing life backdrop.', '未來方向與環境：交點描述逐漸走向的生活背景。'],
-  southNode: ['早期方向与环境：交点描述较熟悉的生活背景。', 'Earlier direction and environment: this node describes a familiar life backdrop.', '早期方向與環境：交點描述較熟悉的生活背景。'],
-  mercury: ['思考与表达：被激活的闸门提示值得传达的主题。', 'Thinking and communication: the activated gate marks a theme seeking expression.', '思考與表達：被啟動的閘門提示值得傳達的主題。'],
-  venus: ['价值与关系：被激活的闸门为相处方式带来价值主题。', 'Values and relating: the activated gate colors how values appear in relationships.', '價值與關係：被啟動的閘門為相處方式帶來價值主題。'],
-  mars: ['能量运用：被激活的闸门提示逐渐学会成熟使用的动力。', 'Use of energy: the activated gate points to a drive that can mature with experience.', '能量運用：被啟動的閘門提示逐漸學會成熟使用的動力。'],
-  jupiter: ['原则与扩展：被激活的闸门呈现规则和保护的主题。', 'Principles and expansion: the activated gate carries themes of law and protection.', '原則與擴展：被啟動的閘門呈現規則和保護的主題。'],
-  saturn: ['责任与限制：被激活的闸门提示需要认真面对的功课。', 'Responsibility and limits: the activated gate points to lessons of discipline.', '責任與限制：被啟動的閘門提示需要認真面對的功課。'],
-  uranus: ['独特与改变：被激活的闸门提示突破旧模式的领域。', 'Uniqueness and change: the activated gate points to departures from old patterns.', '獨特與改變：被啟動的閘門提示突破舊模式的領域。'],
-  neptune: ['遮蔽与看清：被激活的闸门提示容易误读、需要耐心观察的主题。', 'Veiling and perception: the activated gate points to a theme that may take time to see clearly.', '遮蔽與看清：被啟動的閘門提示容易誤讀、需要耐心觀察的主題。'],
-  pluto: ['真相与转化：被激活的闸门提示深入面对的主题。', 'Truth and transformation: the activated gate points to a theme of deep change.', '真相與轉化：被啟動的閘門提示深入面對的主題。'],
-};
-
-// Detail supplied in the user-approved restoration attachment; summaries above are unchanged.
-const details = {
   "sun": [
-    "Sun（太阳）代表一个人生命力最集中的表达位置之一，也是图表中最重要的激活之一。\n\n太阳所在的 Gate（闸门）会把该闸门的主题放到非常显眼的位置，成为一个人持续散发、表达和被别人感受到的主要生命主题。\n\nPersonality Sun（人格太阳）通常更容易被本人意识到和认同；Design Sun（设计太阳）则更多通过身体、行为和别人对你的观察表现出来。\n\n传统 Human Design 教学常以“约 70%”强调 Sun / Earth 轴在图表中的重要性。这里的重点不是做精确能量百分比计算，而是理解：太阳及其对面的地球，是阅读整张图时非常核心的一条轴线。",
-    "The Sun represents one of the positions where a person's life force is most concentrated in expression, and is one of the chart's most important activations.\n\nThe Sun's Gate places that Gate's theme in a highly visible position, becoming a major life theme that a person continually radiates, expresses, and conveys to others.\n\nThe Personality Sun is usually easier for the person to recognize and identify with. The Design Sun is expressed more through the body, behavior, and other people's observations of you.\n\nTraditional Human Design teaching often uses about 70% to emphasize the importance of the Sun / Earth axis in the chart. The point here is not to calculate an exact percentage of energy, but to understand that the Sun and the Earth opposite it form a central axis for reading the whole chart.",
-    "Sun（太陽）代表一個人生命力最集中的表達位置之一，也是圖表中最重要的啟動之一。\n\n太陽所在的 Gate（閘門）會把該閘門的主題放到非常顯眼的位置，成爲一個人持續散發、表達和被別人感受到的主要生命主題。\n\nPersonality Sun（人格太陽）通常更容易被本人意識到和認同；Design Sun（設計太陽）則更多通過身體、行爲和別人對你的觀察表現出來。\n\n傳統 Human Design 教學常以“約 70%”強調 Sun / Earth 軸在圖表中的重要性。這裏的重點不是做精確能量百分比計算，而是理解：太陽及其對面的地球，是閱讀整張圖時非常核心的一條軸線。"
+    "核心身份与外显生命力：太阳是你向世界散发的主要光芒，也是整张图最醒目的主题。",
+    "Expression and life force: the activated gate carries the Sun theme.",
+    "核心身分與外顯生命力：太陽是你向世界散發的主要光芒，也是整張圖最醒目的主題。"
   ],
   "earth": [
-    "Earth（地球）永远与 Sun（太阳）处在轮盘的对面。\n\n如果太阳代表主要的生命力与表达主题，地球更像让这股力量能够站稳、落地并保持平衡的根基。\n\n地球所在的 Gate（闸门）常常提示：一个人需要通过什么主题，让太阳的力量不只是停留在理想、表达或冲动里，而能进入现实生活、身体经验和稳定的日常运作。\n\n因此 Sun / Earth 最适合成对阅读：一个负责“发光”，一个负责“站稳”。",
-    "The Earth is always opposite the Sun on the wheel.\n\nIf the Sun represents the main theme of life force and expression, the Earth is more like the foundation that allows this force to stand firmly, take root, and remain balanced.\n\nThe Earth's Gate often indicates the theme through which a person can bring the Sun's power into real life, bodily experience, and stable daily operation, rather than leaving it only in ideals, expression, or impulse.\n\nThe Sun / Earth are therefore best read as a pair: one shines, the other provides firm footing.",
-    "Earth（地球）永遠與 Sun（太陽）處在輪盤的對面。\n\n如果太陽代表主要的生命力與表達主題，地球更像讓這股力量能夠站穩、落地並保持平衡的根基。\n\n地球所在的 Gate（閘門）常常提示：一個人需要通過什麼主題，讓太陽的力量不只是停留在理想、表達或衝動裏，而能進入現實生活、身體經驗和穩定的日常運作。\n\n因此 Sun / Earth 最適合成對閱讀：一個負責“發光”，一個負責“站穩”。"
+    "扎根与稳定：地球与太阳遥遥相对，撑住你的底盘，让你在现实生活里站得稳、活得踏实。",
+    "Grounding and balance: opposite the Sun, it anchors that theme in lived experience.",
+    "扎根與穩定：地球與太陽遙遙相對，撐住你的底盤，讓你在現實生活裡站得穩、活得踏實。"
   ],
   "moon": [
-    "Moon（月亮）与推动力、关注焦点和生命中容易牵动一个人的主题有关。\n\n月亮所在的 Gate（闸门）常常表现为一种持续拉动注意力的力量：某类事情特别容易让你产生“想去做、想去靠近、想去经历”的推动感。\n\n它并不自动等于你的 Inner Authority（内在权威）。除了 Reflector（月亮权威）的特殊机制之外，月亮的星体含义和“用什么方式做决定”是两件不同的事情。\n\n阅读月亮时，重点是观察：**什么主题一直在推动这个人向前移动。**",
-    "The Moon is associated with driving force, focus, and themes that readily move a person in life.\n\nThe Moon's Gate often appears as a force that continually draws attention: certain kinds of things readily bring a feeling of wanting to act, approach, or experience.\n\nIt does not automatically equal your Inner Authority. Apart from the special mechanism of Reflectors with Lunar Authority, the planetary meaning of the Moon and the way decisions are made are two different matters.\n\nWhen reading the Moon, the emphasis is on observing: **what theme keeps driving this person forward?**",
-    "Moon（月亮）與推動力、關注焦點和生命中容易牽動一個人的主題有關。\n\n月亮所在的 Gate（閘門）常常表現爲一種持續拉動注意力的力量：某類事情特別容易讓你產生“想去做、想去靠近、想去經歷”的推動感。\n\n它並不自動等於你的 Inner Authority（內在權威）。除了 Reflector（月亮權威）的特殊機制之外，月亮的星體含義和“用什麼方式做決定”是兩件不同的事情。\n\n閱讀月亮時，重點是觀察：**什麼主題一直在推動這個人向前移動。**"
-  ],
-  "southNode": [
-    "South Node（南交点）更像生命早期或较熟悉阶段的“舞台背景”。\n\n它不主要描述“你是谁”，而是描述你长期置身其中、反复遇见并逐渐积累经验的环境和主题。\n\n在人生前半段，南交点主题通常比较熟悉，像已经走过很多次的道路。随着生命周期推进，重心会逐渐从 South Node 转向 North Node。\n\n这个变化不是某一天突然切换，而是一个渐进过程，常在人类图所说的 Uranus Opposition（天王星对分）阶段附近变得明显，大约发生在 38～42 岁这一生命区间。\n\nPersonality Node 更偏意识层面的观察背景；Design Node 更偏身体实际置身的环境与场景。",
-    "The South Node resembles the stage backdrop of early life or a more familiar phase.\n\nIt primarily describes the environments and themes you inhabit over time, repeatedly encounter, and gradually gain experience in, rather than who you are.\n\nDuring the first half of life, South Node themes are usually more familiar, like roads traveled many times. As the life cycle progresses, the emphasis gradually moves from the South Node toward the North Node.\n\nThis change is gradual rather than a sudden switch on a particular day. It often becomes noticeable around the phase Human Design calls Uranus Opposition, roughly within the age range of 38–42.\n\nThe Personality Node relates more to the backdrop of conscious observation; the Design Node relates more to the environments and situations the body actually inhabits.",
-    "South Node（南交點）更像生命早期或較熟悉階段的“舞臺背景”。\n\n它不主要描述“你是誰”，而是描述你長期置身其中、反覆遇見並逐漸積累經驗的環境和主題。\n\n在人生前半段，南交點主題通常比較熟悉，像已經走過很多次的道路。隨着生命週期推進，重心會逐漸從 South Node 轉向 North Node。\n\n這個變化不是某一天突然切換，而是一個漸進過程，常在人類圖所說的 Uranus Opposition（天王星對分）階段附近變得明顯，大約發生在 38～42 歲這一生命區間。\n\nPersonality Node 更偏意識層面的觀察背景；Design Node 更偏身體實際置身的環境與場景。"
+    "内在驱动力：月亮像潮汐般牵引你前行，揭示藏在日常行动背后的情感渴望与牵挂。",
+    "Driving force: the activated gate points to a theme behind movement and action.",
+    "內在驅動力：月亮像潮汐般牽引你前行，揭示藏在日常行動背後的情感渴望與牽掛。"
   ],
   "northNode": [
-    "North Node（北交点）描述生命逐渐走向的背景与舞台。\n\n它并不是“必须完成的任务”，也不是要求一个人抛弃 South Node 的经验，而是随着人生推进，环境、遇见的人、关注重点和观察世界的方式逐渐发生变化。\n\nSouth Node 积累的经验会成为进入 North Node 新舞台时携带的基础。\n\n这种转换通常是渐进的，并常在人类图所说的 Uranus Opposition（天王星对分）阶段附近更明显，大约在 38～42 岁这一生命区间。\n\nPersonality Node 更偏意识与视角的背景；Design Node 更偏身体实际经历的环境与场景。",
-    "The North Node describes the backdrop and stage toward which life gradually moves.\n\nIt is not a task that must be completed, nor a requirement to abandon South Node experience. As life progresses, the environment, people encountered, areas of focus, and ways of observing the world gradually change.\n\nExperience accumulated through the South Node becomes the foundation carried into the North Node's new stage.\n\nThis transition is usually gradual and often becomes more apparent around the phase Human Design calls Uranus Opposition, roughly within the age range of 38–42.\n\nThe Personality Node relates more to the backdrop of awareness and perspective; the Design Node relates more to the environments and situations actually experienced by the body.",
-    "North Node（北交點）描述生命逐漸走向的背景與舞臺。\n\n它並不是“必須完成的任務”，也不是要求一個人拋棄 South Node 的經驗，而是隨着人生推進，環境、遇見的人、關注重點和觀察世界的方式逐漸發生變化。\n\nSouth Node 積累的經驗會成爲進入 North Node 新舞臺時攜帶的基礎。\n\n這種轉換通常是漸進的，並常在人類圖所說的 Uranus Opposition（天王星對分）階段附近更明顯，大約在 38～42 歲這一生命區間。\n\nPersonality Node 更偏意識與視角的背景；Design Node 更偏身體實際經歷的環境與場景。"
+    "未来方向与后半生舞台：北交点指向成熟后逐渐步入的人生环境与生活背景。",
+    "Future direction and environment: this node describes a developing life backdrop.",
+    "未來方向與後半生舞台：北交點指向成熟後逐漸步入的人生環境與生活背景。"
+  ],
+  "southNode": [
+    "早期舞台与过往基石：南交点承载你前半生熟悉的模式、积累的经验与前世的业力。",
+    "Earlier direction and environment: this node describes a familiar life backdrop.",
+    "早期舞台與過往基石：南交點承載你前半生熟悉的模式、累積的經驗與前世的業力。"
   ],
   "mercury": [
-    "Mercury（水星）与思考、信息交换和沟通表达有关。\n\n水星所在的 Gate（闸门）会把某个主题带入“我会怎么谈论它、怎样表达它、什么事情值得被说出来”的层面。\n\n它既可以表现为经常思考某个主题，也可以表现为别人反复从你的表达里听见同一种关注。\n\n阅读 Mercury 时，可以问：\n\n**这个人最自然会把什么主题带进语言、信息和沟通中？**",
-    "Mercury is associated with thinking, exchanging information, and communication.\n\nMercury's Gate brings a theme into the realm of how I talk about it, how I express it, and what is worth saying.\n\nIt can appear both as frequent thought about a particular theme and as a recurring concern that others hear in your expression.\n\nWhen reading Mercury, you can ask:\n\n**What theme does this person most naturally bring into language, information, and communication?**",
-    "Mercury（水星）與思考、信息交換和溝通表達有關。\n\n水星所在的 Gate（閘門）會把某個主題帶入“我會怎麼談論它、怎樣表達它、什麼事情值得被說出來”的層面。\n\n它既可以表現爲經常思考某個主題，也可以表現爲別人反覆從你的表達裏聽見同一種關注。\n\n閱讀 Mercury 時，可以問：\n\n**這個人最自然會把什麼主題帶進語言、信息和溝通中？**"
+    "思考与沟通：水星决定你看事情的切入角度，以及此生最想向外界传达的信息。",
+    "Thinking and communication: the activated gate marks a theme seeking expression.",
+    "思考與溝通：水星決定你看事情的切入角度，以及此生最想向外界傳達的訊息。"
   ],
   "venus": [
-    "Venus（金星）与价值观、道德标准、关系中的边界和审美判断有关。\n\n金星所在的 Gate（闸门）会提示一个人在哪些主题上更容易形成“什么是对的、什么值得、我欣赏什么、我不能接受什么”的标准。\n\n这些标准会进入关系、金钱、审美和人与人相处的方式中。\n\n阅读 Venus 时，重点不是简单把它等同于“爱情”，而是看：\n\n**这个 Gate 的主题如何成为一个人的价值尺度。**",
-    "Venus is associated with values, moral standards, boundaries in relationships, and aesthetic judgments.\n\nVenus's Gate suggests the themes in which a person is more likely to develop standards of what is right, what is worthwhile, what they appreciate, and what they cannot accept.\n\nThese standards enter relationships, money, aesthetics, and the way people relate to one another.\n\nWhen reading Venus, the emphasis goes beyond simply equating it with love, to asking:\n\n**How does this Gate's theme become a person's measure of value?**",
-    "Venus（金星）與價值觀、道德標準、關係中的邊界和審美判斷有關。\n\n金星所在的 Gate（閘門）會提示一個人在哪些主題上更容易形成“什麼是對的、什麼值得、我欣賞什麼、我不能接受什麼”的標準。\n\n這些標準會進入關係、金錢、審美和人與人相處的方式中。\n\n閱讀 Venus 時，重點不是簡單把它等同於“愛情”，而是看：\n\n**這個 Gate 的主題如何成爲一個人的價值尺度。**"
+    "价值观与审美观：金星标出你心中值得守护的准则、美的标准，以及关系里的底线。",
+    "Values and relating: the activated gate colors how values appear in relationships.",
+    "價值觀與審美觀：金星標出你心中值得守護的準則、美的標準，以及關係裡的底線。"
   ],
   "mars": [
-    "Mars（火星）带有行动力、冲动、欲望与成长过程中的“不成熟能量”主题。\n\n火星所在的 Gate（闸门）可能在早期表现得比较直接、急促或缺少分寸，需要通过现实碰撞、犯错和经验逐渐学会更成熟地使用。\n\n因此 Mars 不只是“行动力强”，更重要的是：\n\n**这里有一股需要被教育、练习和成熟化的动力。**\n\n随着经验累积，同一个 Gate 的火星主题可以从冲动变成真正可用的力量。",
-    "Mars carries themes of action, impulse, desire, and immature energy in the process of growth.\n\nMars's Gate may initially appear in a direct, hurried, or poorly measured way. Real-world collisions, mistakes, and experience are needed to gradually learn to use it more maturely.\n\nMars is therefore more than strong drive to act. More importantly:\n\n**There is a drive here that needs education, practice, and maturation.**\n\nAs experience accumulates, the same Gate's Mars theme can develop from impulse into genuinely usable strength.",
-    "Mars（火星）帶有行動力、衝動、慾望與成長過程中的“不成熟能量”主題。\n\n火星所在的 Gate（閘門）可能在早期表現得比較直接、急促或缺少分寸，需要通過現實碰撞、犯錯和經驗逐漸學會更成熟地使用。\n\n因此 Mars 不只是“行動力強”，更重要的是：\n\n**這裏有一股需要被教育、練習和成熟化的動力。**\n\n隨着經驗累積，同一個 Gate 的火星主題可以從衝動變成真正可用的力量。"
+    "爆发力与原始冲劲：火星带着野性与未打磨的热情，容易在此跌倒，也藏着长成实力的潜力。",
+    "Use of energy: the activated gate points to a drive that can mature with experience.",
+    "爆發力與原始衝勁：火星帶著野性與未打磨的熱情，容易在此跌倒，也藏著長成實力的潛力。"
   ],
   "jupiter": [
-    "Jupiter（木星）与原则、法则、保护和扩展有关。\n\n木星所在的 Gate（闸门）提示一个人在哪些主题上容易形成自己的原则，以及遵循这些原则时，什么样的成长、机会和扩展更容易发生。\n\n传统教学也常用“幸运、祝福、扩张”描述木星，但这里的“幸运”并不是随机中奖，更接近：\n\n**当一个人遵守这个位置所代表的原则时，扩展和机会更容易顺着这个主题出现。**",
-    "Jupiter is associated with principles, laws, protection, and expansion.\n\nJupiter's Gate suggests the themes in which a person readily forms their own principles, and the growth, opportunities, and expansion more likely to arise when those principles are followed.\n\nTraditional teaching also often describes Jupiter in terms of luck, blessings, and expansion. Luck here is less like randomly winning a prize and closer to:\n\n**When a person follows the principles represented by this position, expansion and opportunities are more likely to arise along this theme.**",
-    "Jupiter（木星）與原則、法則、保護和擴展有關。\n\n木星所在的 Gate（閘門）提示一個人在哪些主題上容易形成自己的原則，以及遵循這些原則時，什麼樣的成長、機會和擴展更容易發生。\n\n傳統教學也常用“幸運、祝福、擴張”描述木星，但這裏的“幸運”並不是隨機中獎，更接近：\n\n**當一個人遵守這個位置所代表的原則時，擴展和機會更容易順着這個主題出現。**"
+    "内在法则与扩展：守住木星所在闸门的准则，幸运、资源与丰盛会随之而来。",
+    "Principles and expansion: the activated gate carries themes of law and protection.",
+    "內在法則與擴展：守住木星所在閘門的準則，幸運、資源與豐盛會隨之而來。"
   ],
   "saturn": [
-    "Saturn（土星）与限制、责任、纪律、后果和成熟有关。\n\n土星所在的 Gate（闸门）常常不是最轻松的部分。它会让某个主题变得不能随便敷衍：如果没有认真面对，现实往往会以阻力、代价或重复课题的方式要求你重新学习。\n\n随着经验增长，原本像“限制”的位置，也可能逐渐变成一个人最有原则、最可靠、最有权威感的领域。\n\n因此 Saturn 更适合被理解为：\n\n**需要通过时间、责任与现实检验成熟起来的主题。**",
-    "Saturn is associated with limits, responsibility, discipline, consequences, and maturity.\n\nSaturn's Gate is often not the easiest part. It makes a theme difficult to treat carelessly: if it is not faced seriously, reality often demands learning it again through resistance, costs, or recurring lessons.\n\nAs experience grows, a position that once felt limiting may gradually become one of the person's most principled, reliable, and authoritative areas.\n\nSaturn is therefore better understood as:\n\n**A theme that needs time, responsibility, and real-world testing to mature.**",
-    "Saturn（土星）與限制、責任、紀律、後果和成熟有關。\n\n土星所在的 Gate（閘門）常常不是最輕鬆的部分。它會讓某個主題變得不能隨便敷衍：如果沒有認真面對，現實往往會以阻力、代價或重複課題的方式要求你重新學習。\n\n隨着經驗增長，原本像“限制”的位置，也可能逐漸變成一個人最有原則、最可靠、最有權威感的領域。\n\n因此 Saturn 更適合被理解爲：\n\n**需要通過時間、責任與現實檢驗成熟起來的主題。**"
+    "纪律、限制与严师：当你偏离真实轨道，土星会用阻力与考验把你拉回正途。",
+    "Responsibility and limits: the activated gate points to lessons of discipline.",
+    "紀律、限制與嚴師：當你偏離真實軌道，土星會用阻力與考驗把你拉回正途。"
   ],
   "uranus": [
-    "Uranus（天王星）与突变、独特性、打破旧模式和意外改变有关。\n\n天王星所在的 Gate（闸门）常会表现出“不按常规来”的一面：某些经验、表达或变化会突破原有秩序，使这个主题呈现出明显的个人独特性。\n\n由于天王星移动较慢，它也带有时代与世代色彩；同一时期出生的人可能共享相近的 Uranus Gate，但 Line（爻线）、其他星体连接和整张图的结构，会决定它在个人生命中的具体表现。",
-    "Uranus is associated with mutation, uniqueness, breaking old patterns, and unexpected change.\n\nUranus's Gate often shows an unconventional side: certain experiences, expressions, or changes break through the existing order, giving this theme a distinctly individual uniqueness.\n\nBecause Uranus moves relatively slowly, it also carries the qualities of an era and generation. People born in the same period may share similar Uranus Gates, but the Line, connections with other planets, and the structure of the whole chart determine its specific expression in an individual's life.",
-    "Uranus（天王星）與突變、獨特性、打破舊模式和意外改變有關。\n\n天王星所在的 Gate（閘門）常會表現出“不按常規來”的一面：某些經驗、表達或變化會突破原有秩序，使這個主題呈現出明顯的個人獨特性。\n\n由於天王星移動較慢，它也帶有時代與世代色彩；同一時期出生的人可能共享相近的 Uranus Gate，但 Line（爻線）、其他星體連接和整張圖的結構，會決定它在個人生命中的具體表現。"
+    "独特性与突变：天王星标出你天生不按常理出牌的地方，也是人生容易突发转折之处。",
+    "Uniqueness and change: the activated gate points to departures from old patterns.",
+    "獨特性與突變：天王星標出你天生不按常理出牌的地方，也是人生容易突發轉折之處。"
   ],
   "neptune": [
-    "Neptune（海王星）与遮蔽、神秘、理想化、想象和难以直接看清的经验有关。\n\n海王星所在的 Gate（闸门）往往不是一个能够靠头脑迅速“解释清楚”的位置。这里容易出现模糊、投射、迷惑或理想化，也可能成为艺术、象征、灵性与非理性体验特别浓厚的领域。\n\n对 Neptune 最重要的态度不是急着下结论，而是：\n\n**承认有些东西暂时看不清，让时间把真实内容慢慢显露出来。**",
-    "Neptune is associated with veiling, mystery, idealization, imagination, and experiences that are difficult to see directly.\n\nNeptune's Gate is often not a position the mind can quickly explain. Vagueness, projection, confusion, or idealization can arise here, and it may also become an area rich in art, symbolism, spirituality, and non-rational experience.\n\nThe most important attitude toward Neptune is to avoid rushing to conclusions and instead:\n\n**Acknowledge that some things cannot yet be seen clearly, and let time slowly reveal what is real.**",
-    "Neptune（海王星）與遮蔽、神祕、理想化、想象和難以直接看清的經驗有關。\n\n海王星所在的 Gate（閘門）往往不是一個能夠靠頭腦迅速“解釋清楚”的位置。這裏容易出現模糊、投射、迷惑或理想化，也可能成爲藝術、象徵、靈性與非理性體驗特別濃厚的領域。\n\n對 Neptune 最重要的態度不是急着下結論，而是：\n\n**承認有些東西暫時看不清，讓時間把真實內容慢慢顯露出來。**"
+    "迷雾、幻觉与灵性：海王星隔着一层神秘面纱，功课在于放下掌控，在臣服中看见智慧。",
+    "Veiling and perception: the activated gate points to a theme that may take time to see clearly.",
+    "迷霧、幻覺與靈性：海王星隔著一層神秘面紗，功課在於放下掌控，在臣服中看見智慧。"
   ],
   "pluto": [
-    "Pluto（冥王星）与深层真相、转化、瓦解旧结构和重新建立有关。\n\n冥王星所在的 Gate（闸门）往往会把一个主题带到很深的位置：表面的解释可能不够，生命会不断把人带回这个主题，直到隐藏的内容被看见、旧模式被打破，并形成真正的转化。\n\nPluto 移动非常缓慢，因此具有明显的 Generational Theme（世代主题）。同一时期出生的人可能共享相同或相近的 Pluto Gate。\n\n但这并不意味着所有同龄人都会以同样方式经历它。是否接成完整 Channel（通道）、落在哪一爻，以及整张出生图的结构，都会决定这个世代背景怎样成为个人生命的一部分。",
+    "深层真相与蜕变：冥王星把一个主题带到极深处，剥去表象，促使旧模式彻底瓦解与重生。",
+    "Truth and transformation: the activated gate points to a theme of deep change.",
+    "深層真相與蛻變：冥王星把一個主題帶到極深處，剝去表象，促使舊模式徹底瓦解與重生。"
+  ]
+};
+
+const details = {
+  "sun": [
+    "太阳是整张出生图里分量最重的激活，与对面的地球合在一起，承载了约 70% 的微中子影响。它就像你对外亮出的生命名片，决定你以怎样的气质和主题站在人群之中。\n\n如果借占星来类比，太阳所在的闸门就像细分得更彻底的太阳星座：星座分成 12 份，闸门则细分为 64 份。太阳的光不断往外散放，它落入哪个闸门，那个闸门的主题就会成为你最鲜明的外在显现。\n\n每张图都有两颗太阳。黑色的人格太阳是你意识里认得的自己，你知道自己想展现什么；红色的设计太阳走在身体与气场里，往往身边的人比你更早看见。两颗太阳通常落在不同闸门，先分开看清各自的主调，再合起来体悟整个人生主题。\n\n**读懂一张人类图，先从太阳看起。**",
+    "The Sun represents one of the positions where a person's life force is most concentrated in expression, and is one of the chart's most important activations.\n\nThe Sun's Gate places that Gate's theme in a highly visible position, becoming a major life theme that a person continually radiates, expresses, and conveys to others.\n\nThe Personality Sun is usually easier for the person to recognize and identify with. The Design Sun is expressed more through the body, behavior, and other people's observations of you.\n\nTraditional Human Design teaching often uses about 70% to emphasize the importance of the Sun / Earth axis in the chart. The point here is not to calculate an exact percentage of energy, but to understand that the Sun and the Earth opposite it form a central axis for reading the whole chart.",
+    "太陽是整張出生圖裡分量最重的啟動，與對面的地球合在一起，承載了約 70% 的微中子影響。它就像你對外亮出的生命名片，決定你以怎樣的氣質和主題站在人群之中。\n\n如果借占星來類比，太陽所在的閘門就像細分得更徹底的太陽星座：星座分成 12 份，閘門則細分為 64 份。太陽的光不斷往外散放，它落入哪個閘門，那個閘門的主題就會成為你最鮮明的外在顯現。\n\n每張圖都有兩顆太陽。黑色的人格太陽是你意識裡認得的自己，你知道自己想展現什麼；紅色的設計太陽走在身體與氣場裡，往往身邊的人比你更早看見。兩顆太陽通常落在不同閘門，先分開看清各自的主調，再合起來體悟整個人生主題。\n\n**讀懂一張人類圖，先從太陽看起。**"
+  ],
+  "earth": [
+    "地球在轮盘上永远位于太阳正对面，两者相隔 180 度。太阳负责向外发光、建立外在形象，地球则负责往下扎根，决定你在物质世界里怎样活才踏实自在，是一生安身立命的根基。\n\n太阳的能量强烈而外放，如果没有地球托底，光亮很容易散成悬在半空的理想。地球所在的闸门，指出让你感到安稳、平衡与被支撑的落脚点；当你觉得心里发虚、总找不到着落时，往往是忽略了地球对应的生活功课。\n\n太阳和地球适合成对阅读。黑色的人格地球是你意识里明白自己需要的稳定来源，红色的设计地球则是身体在现实里真正仰赖的支撑。\n\n**太阳让你被世界看见，地球让你在世间站得住。**",
+    "The Earth is always opposite the Sun on the wheel.\n\nIf the Sun represents the main theme of life force and expression, the Earth is more like the foundation that allows this force to stand firmly, take root, and remain balanced.\n\nThe Earth's Gate often indicates the theme through which a person can bring the Sun's power into real life, bodily experience, and stable daily operation, rather than leaving it only in ideals, expression, or impulse.\n\nThe Sun / Earth are therefore best read as a pair: one shines, the other provides firm footing.",
+    "地球在輪盤上永遠位於太陽正對面，兩者相隔 180 度。太陽負責向外發光、建立外在形象，地球則負責往下扎根，決定你在物質世界裡怎樣活才踏實自在，是一生安身立命的根基。\n\n太陽的能量強烈而外放，如果沒有地球托底，光亮很容易散成懸在半空的理想。地球所在的閘門，指出讓你感到安穩、平衡與被支撐的落腳點；當你覺得心裡發虛、總找不到著落時，往往是忽略了地球對應的生活功課。\n\n太陽和地球適合成對閱讀。黑色的人格地球是你意識裡明白自己需要的穩定來源，紅色的設計地球則是身體在現實裡真正仰賴的支撐。\n\n**太陽讓你被世界看見，地球讓你在世間站得住。**"
+  ],
+  "moon": [
+    "月亮掌管你的内在驱动力、情感本质与隐藏的渴望。它就像天上的月亮牵动地球潮汐一样，安静而持续地拉动你的注意力，在头脑反应过来之前，已经把你推向某些人、事和体验。\n\n想知道自己为什么反复回到同一类处境，或者什么能让你真正感到心里充实、在哪里最容易不安内耗，答案常常藏在月亮所在的闸门里。黑色的人格月亮是你意识里察觉得到的渴望，红色的设计月亮则在身体底层默默推动你的日常行动。\n\n月亮也是所有星体里运行最快的一颗，大约一天就会走过三个闸门。因此在日常行运里，它最常牵动一天之内情绪与念头的快速变化。对于反映者而言，月亮走完一整圈的周期更是月亮权威做重大决定的核心依据。",
+    "The Moon is associated with driving force, focus, and themes that readily move a person in life.\n\nThe Moon's Gate often appears as a force that continually draws attention: certain kinds of things readily bring a feeling of wanting to act, approach, or experience.\n\nIt does not automatically equal your Inner Authority. Apart from the special mechanism of Reflectors with Lunar Authority, the planetary meaning of the Moon and the way decisions are made are two different matters.\n\nWhen reading the Moon, the emphasis is on observing: **what theme keeps driving this person forward?**",
+    "月亮掌管你的內在驅動力、情感本質與隱藏的渴望。它就像天上的月亮牽動地球潮汐一樣，安靜而持續地拉動你的注意力，在頭腦反應過來之前，已經把你推向某些人、事和體驗。\n\n想知道自己為什麼反覆回到同一類處境，或者什麼能讓你真正感到心裡充實、在哪裡最容易不安內耗，答案常常藏在月亮所在的閘門裡。黑色的人格月亮是你意識裡察覺得到的渴望，紅色的設計月亮則在身體底層默默推動你的日常行動。\n\n月亮也是所有星體裡運行最快的一顆，大約一天就會走過三個閘門。因此在日常流日裡，它最常牽動一天之內情緒與念頭的快速變化。對於反映者而言，月亮走完一整圈的週期更是月亮權威做重大決定的核心依據。"
+  ],
+  "northNode": [
+    "南北交点属于月亮轨道与黄道交会形成的两个虚点，共同画出一生的环境轨迹。北交点处在未来的那一端，指向你人生下半场逐渐步入的大环境与生命舞台。\n\n交点谈的更多是你身处的场域、遇见的人群与外在脉络。随着生命推进，通常在 38 至 42 岁天王星对分前后，人生的重心会从南交点慢慢移向北交点。这份过渡是渐进展开的，前半生在南交点攒下的经验、人脉与阅历，都会在后半生沉淀成熟，让你在这个舞台上看得更清、走得更稳。\n\n黑色的人格北交点反映你意识中逐渐向往的方向感，红色的设计北交点则指向让身体感到顺畅、真正适合你扎根的现实环境。",
+    "The North Node describes the backdrop and stage toward which life gradually moves.\n\nIt is not a task that must be completed, nor a requirement to abandon South Node experience. As life progresses, the environment, people encountered, areas of focus, and ways of observing the world gradually change.\n\nExperience accumulated through the South Node becomes the foundation carried into the North Node's new stage.\n\nThis transition is usually gradual and often becomes more apparent around the phase Human Design calls Uranus Opposition, roughly within the age range of 38–42.\n\nThe Personality Node relates more to the backdrop of awareness and perspective; the Design Node relates more to the environments and situations actually experienced by the body.",
+    "南北交點屬於月亮軌道與黃道交會形成的兩個虛點，共同畫出一生的環境軌跡。北交點處在未來的那一端，指向你人生下半場逐漸步入的大環境與生命舞台。\n\n交點談的更多是你身處的場域、遇見的人群與外在脈絡。隨著生命推進，通常在 38 至 42 歲天王星對分前後，人生的重心會從南交點慢慢移向北交點。這份過渡是漸進展開的，前半生在南交點攢下的經驗、人脈與閱歷，都會在後半生沉澱成熟，讓你在這個舞台上看得更清、走得更穩。\n\n黑色的人格北交點反映你意識中逐漸嚮往的方向感，紅色的設計北交點則指向讓身體感到順暢、真正適合你扎根的現實環境。"
+  ],
+  "southNode": [
+    "南交点是人生轨迹的起点，代表前半生熟悉的生活舞台、早年反复经历的模式，以及带着走过来的过往经验与前世的业力。\n\n在生命的前半段，南交点对应的环境让你感到熟悉而有安全感。不过许多人在这个闸门上，早年往往会先经历主题相反的一面，跌跌撞撞地把正反两面都体会透了，才慢慢磨出识人与处事的智慧，知道这股力量该用在什么地方。\n\n南交点是走向北交点的基石，让人站稳起步，却不必一辈子停留在熟悉的舒适区里。38 至 42 岁前后，重心自然会带着前半生的积累转向北交点。黑色的人格南交点是你早年意识里的观察视角，红色的设计南交点则是身体天然置身其中的成长土壤。",
+    "The South Node resembles the stage backdrop of early life or a more familiar phase.\n\nIt primarily describes the environments and themes you inhabit over time, repeatedly encounter, and gradually gain experience in, rather than who you are.\n\nDuring the first half of life, South Node themes are usually more familiar, like roads traveled many times. As the life cycle progresses, the emphasis gradually moves from the South Node toward the North Node.\n\nThis change is gradual rather than a sudden switch on a particular day. It often becomes noticeable around the phase Human Design calls Uranus Opposition, roughly within the age range of 38–42.\n\nThe Personality Node relates more to the backdrop of conscious observation; the Design Node relates more to the environments and situations the body actually inhabits.",
+    "南交點是人生軌跡的起點，代表前半生熟悉的生活舞台、早年反覆經歷的模式，以及帶著走過來的過往經驗與前世的業力。\n\n在生命的前半段，南交點對應的環境讓你感到熟悉而有安全感。不過許多人在這個閘門上，早年往往會先經歷主題相反的一面，跌跌撞撞地把正反兩面都體會透了，才慢慢磨出識人與處事的智慧，知道這股力量該用在什麼地方。\n\n南交點是走向北交點的基石，讓人站穩起步，卻不必一輩子停留在熟悉的舒適區裡。38 至 42 歲前後，重心自然會帶著前半生的累積轉向北交點。黑色的人格南交點是你早年意識裡的觀察視角，紅色的設計南交點則是身體天然置身其中的成長土壤。"
+  ],
+  "mercury": [
+    "水星关乎思考方式、表达脉络以及你此生需要向外界传达的核心讯息。语言和思维原本一体两面：你习惯从什么角度切入一件事、怎样开口别人才听得进去，很大程度上受水星所在闸门的染色。\n\n同一件事摆在眼前，不同的人会看见截然不同的重点，水星标出的正是你心智最常运转、也最想化作言语分享的主题。活在真我状态时，水星所在闸门的表达往往坦诚、敏锐而切中要害；落入非我时，同一股力量则容易变成为了迎合场面而说的话。\n\n黑色的人格水星是你平时乐意聊起、自己也清楚的表达领域，红色的设计水星则是身体与语气里自然流露出的讯息，往往旁人比你更早听见。",
+    "Mercury is associated with thinking, exchanging information, and communication.\n\nMercury's Gate brings a theme into the realm of how I talk about it, how I express it, and what is worth saying.\n\nIt can appear both as frequent thought about a particular theme and as a recurring concern that others hear in your expression.\n\nWhen reading Mercury, you can ask:\n\n**What theme does this person most naturally bring into language, information, and communication?**",
+    "水星關乎思考方式、表達脈絡以及你此生需要向外界傳達的核心訊息。語言和思維原本一體兩面：你習慣從什麼角度切入一件事、怎樣開口別人才聽得進去，很大程度上受水星所在閘門的染色。\n\n同一件事擺在眼前，不同的人會看見截然不同的重點，水星標出的正是你心智最常運轉、也最想化作言語分享的主題。活在真我狀態時，水星所在閘門的表達往往坦誠、敏銳而切中要害；落入非我時，同一股力量則容易變成為了迎合場面而說的話。\n\n黑色的人格水星是你平時樂意聊起、自己也清楚的表達領域，紅色的設計水星則是身體與語氣裡自然流露出的訊息，往往旁人比你更早聽見。"
+  ],
+  "venus": [
+    "金星对应价值观、道德准则、审美观，以及你在亲密关系与人际合作中的基本态度。它决定了在你眼里什么是对的、美的、值得长期守护的。\n\n审美与价值原本相通：你会被怎样的人和气质吸引，为什么在某些环境里格外舒展、在另一些场合却浑身别扭，往往都与金星所在的闸门同频。它同时划出了你心里的底线，在感情或合作里，这条线一旦被触碰，你的抵触和立场会变得非常清晰。\n\n黑色的人格金星是你意识里认同并愿意捍卫的原则，红色的设计金星则是身体不假思索就会遵循的标准。看清两颗金星，既能明白自己真正在乎什么，也能避开消耗自己的关系雷区。",
+    "Venus is associated with values, moral standards, boundaries in relationships, and aesthetic judgments.\n\nVenus's Gate suggests the themes in which a person is more likely to develop standards of what is right, what is worthwhile, what they appreciate, and what they cannot accept.\n\nThese standards enter relationships, money, aesthetics, and the way people relate to one another.\n\nWhen reading Venus, the emphasis goes beyond simply equating it with love, to asking:\n\n**How does this Gate's theme become a person's measure of value?**",
+    "金星對應價值觀、道德準則、審美觀，以及你在親密關係與人際合作中的基本態度。它決定了在你眼裡什麼是對的、美的、值得長期守護的。\n\n審美與價值原本相通：你會被怎樣的人和氣質吸引，為什麼在某些環境裡格外舒展、在另一些場合卻渾身彆扭，往往都與金星所在的閘門同頻。它同時劃出了你心裡的底線，在感情或合作裡，這條線一旦被觸碰，你的抵觸和立場會變得非常清晰。\n\n黑色的人格金星是你意識裡認同並願意捍衛的原則，紅色的設計金星則是身體不假思索就會遵循的標準。看清兩顆金星，既能明白自己真正在乎什麼，也能避開消耗自己的關係雷區。"
+  ],
+  "mars": [
+    "火星承载着爆发力、原始本能与一股尚未打磨的冲劲。这股能量直接、野性，像刚冒头的热血，年轻或缺乏方向时最容易在这里莽撞行事、栽跟头，因此常带有“青涩与不成熟”的色彩。\n\n在日常互动里，火星所在闸门往往是最容易擦出火花和冲突的地方。一碰到相关议题，你可能本能地竖起防线、立刻反击，也可能因为怕失去什么而勉强妥协，事后积下更深的非我情绪，显示者转为愤怒，生产者陷入挫败，投射者感到苦涩。\n\n这份未经修饰的冲劲同样蕴藏着极强的潜力。经过时间的碰撞与历练，原本横冲直撞的力道会慢慢沉淀下来，长成你最敢破局、最有干劲的实战能力。",
+    "Mars carries themes of action, impulse, desire, and immature energy in the process of growth.\n\nMars's Gate may initially appear in a direct, hurried, or poorly measured way. Real-world collisions, mistakes, and experience are needed to gradually learn to use it more maturely.\n\nMars is therefore more than strong drive to act. More importantly:\n\n**There is a drive here that needs education, practice, and maturation.**\n\nAs experience accumulates, the same Gate's Mars theme can develop from impulse into genuinely usable strength.",
+    "火星承載著爆發力、原始本能與一股尚未打磨的衝勁。這股能量直接、野性，像剛冒頭的熱血，年輕或缺乏方向時最容易在這裡莽撞行事、栽跟頭，因此常帶有「青澀與不成熟」的色彩。\n\n在日常互動裡，火星所在閘門往往是最容易擦出火花和衝突的地方。一碰到相關議題，你可能本能地豎起防線、立刻反擊，也可能因為怕失去什麼而勉強妥協，事後積下更深的非我情緒，顯示者轉為憤怒，生產者陷入挫敗，投射者感到苦澀。\n\n這份未經修飾的衝勁同樣蘊藏著極強的潛力。經過時間的碰撞與歷練，原本橫衝直撞的力道會慢慢沉澱下來，長成你最敢破局、最有幹勁的實戰能力。"
+  ],
+  "jupiter": [
+    "木星象征内在法则、扩展与恩赐，既是你图里的幸运点，也映照出容易踩坑的盲点。\n\n这里的“法则”指回到你自身的策略与内在权威，守住木星所在闸门对应的处事原则。当你在这个主题上走得坦荡、跟对的人做对的事，木星的放大效应会为你打开机会之门，带来资源、助力与丰盛。反过来，如果在这个位置上执迷不悟、反复违背自身准则，木星同样会放大摩擦，让好运转成阻力与消耗。\n\n黑色的人格木星是你能够清晰觉察并主动守住的信念，红色的设计木星则是写进身体运作里的底层法则。善待木星所在闸门，人生的舒展与福气常从这里生发。",
+    "Jupiter is associated with principles, laws, protection, and expansion.\n\nJupiter's Gate suggests the themes in which a person readily forms their own principles, and the growth, opportunities, and expansion more likely to arise when those principles are followed.\n\nTraditional teaching also often describes Jupiter in terms of luck, blessings, and expansion. Luck here is less like randomly winning a prize and closer to:\n\n**When a person follows the principles represented by this position, expansion and opportunities are more likely to arise along this theme.**",
+    "木星象徵內在法則、擴展與恩賜，既是你圖裡的幸運點，也映照出容易踩坑的盲點。\n\n這裡的「法則」指回到你自身的策略與內在權威，守住木星所在閘門對應的處事原則。當你在這個主題上走得坦蕩、跟對的人做對的事，木星的放大效應會為你打開機會之門，帶來資源、助力與豐盛。反過來，如果在這個位置上執迷不悟、反覆違背自身準則，木星同樣會放大摩擦，讓好運轉成阻力與消耗。\n\n黑色的人格木星是你能夠清晰覺察並主動守住的信念，紅色的設計木星則是寫進身體運作裡的底層法則。善待木星所在閘門，人生的舒展與福氣常從這裡生發。"
+  ],
+  "saturn": [
+    "土星是整张图里的纪律者与严师，掌管限制、边界、现实责任与成长考验。木星在走对路时给予恩赐，土星则在偏离轨道时亮起红灯。\n\n人若没有边界和纪律，很容易顺着非我惯性一路狂奔，直到撞得头破血流。每当你为了迎合外界、贪图省事而背离真实设计，土星所在的领域往往最先给出反馈：进展受阻、反复遇到同样的难题，甚至通过身体的疲惫与警讯逼你停下来补课。\n\n把这份阻力看成护持成长的提醒，会轻松很多。土星不给速成捷径，只要愿意在它所在的闸门上沉下心来承担责任、守住底线，这里最终会锤炼成你最扎实、最经得起考验的立身骨气。",
+    "Saturn is associated with limits, responsibility, discipline, consequences, and maturity.\n\nSaturn's Gate is often not the easiest part. It makes a theme difficult to treat carelessly: if it is not faced seriously, reality often demands learning it again through resistance, costs, or recurring lessons.\n\nAs experience grows, a position that once felt limiting may gradually become one of the person's most principled, reliable, and authoritative areas.\n\nSaturn is therefore better understood as:\n\n**A theme that needs time, responsibility, and real-world testing to mature.**",
+    "土星是整張圖裡的紀律者與嚴師，掌管限制、邊界、現實責任與成長考驗。木星在走對路時給予恩賜，土星則在偏離軌道時亮起紅燈。\n\n人若沒有邊界和紀律，很容易順著非我慣性一路狂奔，直到撞得頭破血流。每當你為了迎合外界、貪圖省事而背離真實設計，土星所在的領域往往最先給出回饋：進展受阻、反覆遇到同樣的難題，甚至透過身體的疲憊與警訊逼你停下來補課。\n\n把這份阻力看成護持成長的提醒，會輕鬆很多。土星不給速成捷徑，只要願意在它所在的閘門上沉下心來承擔責任、守住底線，這裡最終會錘鍊成你最扎實、最經得起考驗的立身骨氣。"
+  ],
+  "uranus": [
+    "天王星代表非传统、突变、独立与打破常规的觉醒力量。它落在哪个闸门，你在那个主题上就很难安于现成的套路，看问题的角度和处理事情的办法，往往带着鲜明的个人印记，甚至有些离经叛道。\n\n它也是生命里容易发生突然转折的催化剂。当旧框架已经装不下你的成长，天王星常以出其不意的变化把旧秩序掀开，推着你走向更真实的独特路径。\n\n天王星绕行黄道一圈约需 84 年，会在同一个闸门停留一年多，属于代际星体。相近年龄段出生的人往往共享这股时代革新底色，再与整张出生图交织，长出每个人独一无二的突破方式。",
+    "Uranus is associated with mutation, uniqueness, breaking old patterns, and unexpected change.\n\nUranus's Gate often shows an unconventional side: certain experiences, expressions, or changes break through the existing order, giving this theme a distinctly individual uniqueness.\n\nBecause Uranus moves relatively slowly, it also carries the qualities of an era and generation. People born in the same period may share similar Uranus Gates, but the Line, connections with other planets, and the structure of the whole chart determine its specific expression in an individual's life.",
+    "天王星代表非傳統、突變、獨立與打破常規的覺醒力量。它落在哪個閘門，你在那個主題上就很難安於現成的套路，看問題的角度和處理事情的辦法，往往帶著鮮明的個人印記，甚至有些離經叛道。\n\n它也是生命裡容易發生突然轉折的催化劑。當舊框架已經裝不下你的成長，天王星常以出其不意的變化把舊秩序掀開，推著你走向更真實的獨特路徑。\n\n天王星繞行黃道一圈約需 84 年，會在同一個閘門停留一年多，屬於代際星體。相近年齡段出生的人往往共享這股時代革新底色，再與整張出生圖交織，長出每個人獨一無二的突破方式。"
+  ],
+  "neptune": [
+    "海王星象征神秘面纱、幻觉、灵性与臣服。它落在哪个闸门，那个领域就往往带着一层雾气，很难单靠头脑的分析把一切算得明明白白。\n\n在非我状态下，这层迷雾容易让人掉进浪漫幻想、过度理想化或自我欺骗里，把人与事想得过于简单；可幻觉与灵性原本只隔着一层纸。当你愿意放下控制、停止强求一个立刻见底的答案，学着接纳未知与随缘观察，迷雾会按自己的节奏慢慢散开，沉淀出最深沉的慈悲与洞见。\n\n海王星约 165 年走完一圈黄道，属于影响整个世代的慢行星。向内修行与自我探索时，看看你的海王星，常常能照见这一生最值得放手与臣服的功课。",
+    "Neptune is associated with veiling, mystery, idealization, imagination, and experiences that are difficult to see directly.\n\nNeptune's Gate is often not a position the mind can quickly explain. Vagueness, projection, confusion, or idealization can arise here, and it may also become an area rich in art, symbolism, spirituality, and non-rational experience.\n\nThe most important attitude toward Neptune is to avoid rushing to conclusions and instead:\n\n**Acknowledge that some things cannot yet be seen clearly, and let time slowly reveal what is real.**",
+    "海王星象徵神秘面紗、幻覺、靈性與臣服。它落在哪個閘門，那個領域就往往帶著一層霧氣，很難單靠頭腦的分析把一切算得明明白白。\n\n在非我狀態下，這層迷霧容易讓人掉進浪漫幻想、過度理想化或自我欺騙裡，把人與事想得過於簡單；可幻覺與靈性原本只隔著一層紙。當你願意放下控制、停止強求一個立刻見底的答案，學著接納未知與隨緣觀察，迷霧會按自己的節奏慢慢散開，沉澱出最深沉的慈悲與洞見。\n\n海王星約 165 年走完一圈黃道，屬於影響整個世代的慢行星。向內修行與自我探索時，看看你的海王星，常常能照見這一生最值得放手與臣服的功課。"
+  ],
+  "pluto": [
+    "冥王星指向深层真相、彻底瓦解与浴火重生。它落在哪个闸门，生命就会在那个主题上把你带往极深之处，浮于表面的解释和修补在这里都行不通。\n\n冥王星不满足于舒服的伪装，它会借由一次次人生境遇把埋在潜意识底层的真相翻到台面上，拆掉不再适用的旧模式，逼着你诚实面对并从头重建。这份蜕变的过程通常伴随阵痛，但走出来以后，你收获的会是极具穿透力的清醒与定力，甚至有能力陪伴身边的人走过相似的转折。\n\n冥王星移动最慢，约 248 年绕行黄道一周，在同一个闸门停留数年，承载着整代人的深层转化主题。落在你出生图的具体通道与爻线上，它就成了你一生不断去伪存真的个人入口。",
     "Pluto is associated with deep truth, transformation, the dissolution of old structures, and rebuilding.\n\nPluto's Gate often takes a theme to a very deep level. Surface explanations may not be enough; life repeatedly brings a person back to this theme until hidden content is seen, old patterns are broken, and genuine transformation takes place.\n\nPluto moves very slowly and therefore has a pronounced Generational Theme. People born in the same period may share identical or similar Pluto Gates.\n\nThis does not mean that everyone of the same age experiences it in the same way. Whether it connects into a complete Channel, which Line it occupies, and the structure of the whole birth chart all determine how this generational background becomes part of an individual's life.",
-    "Pluto（冥王星）與深層真相、轉化、瓦解舊結構和重新建立有關。\n\n冥王星所在的 Gate（閘門）往往會把一個主題帶到很深的位置：表面的解釋可能不夠，生命會不斷把人帶回這個主題，直到隱藏的內容被看見、舊模式被打破，並形成真正的轉化。\n\nPluto 移動非常緩慢，因此具有明顯的 Generational Theme（世代主題）。同一時期出生的人可能共享相同或相近的 Pluto Gate。\n\n但這並不意味着所有同齡人都會以同樣方式經歷它。是否接成完整 Channel（通道）、落在哪一爻，以及整張出生圖的結構，都會決定這個世代背景怎樣成爲個人生命的一部分。"
+    "冥王星指向深層真相、徹底瓦解與浴火重生。它落在哪個閘門，生命就會在那個主題上把你帶往極深之處，浮於表面的解釋和修補在這裡都行不通。\n\n冥王星不滿足於舒服的偽裝，它會藉由一次次人生境遇把埋在潛意識底層的真相翻到檯面上，拆掉不再適用的舊模式，逼著你誠實面對並從頭重建。這份蛻變的過程通常伴隨陣痛，但走出來以後，你收穫的會是極具穿透力的清醒與定力，甚至有能力陪伴身邊的人走過相似的轉折。\n\n冥王星移動最慢，約 248 年繞行黃道一週，在同一個閘門停留數年，承載著整代人的深層轉化主題。落在你出生圖的具體通道與爻線上，它就成了你一生不斷去偽存真的個人入口。"
   ]
 };
 
@@ -95,36 +146,42 @@ const sources = {
   transit: ['行运：所选时刻的临时激活，会随天体位置变化。', 'Transit: a temporary activation at the selected time.', '行運：所選時刻的臨時啟動，會隨天體位置變化。'],
 };
 
-// Concept cards describe the three calculation layers once, outside every
-// individual planet. The design instant follows 88° of solar arc, not a fixed
-// number of calendar days. Sources:
-// https://engaginglearning.jovianarchive.com/Human_Design/The_Chart_and_BodyGraph/Activation
-// https://jovianarchive.com/pages/human-design-dictionary
-// https://jovianarchive.com/pages/understanding-transits-in-human-design
 const concepts = {
-  design: {
-    name: ['设计', 'Design', '設計'],
-    reading: [
-      '设计列根据出生前太阳位置回退约 88°时的天体位置计算，通常以红色标示。在人类图体系中，它描述身体层面、本人未必容易察觉的特质。这个时刻按太阳位置确定，并非固定提前 88 天。',
-      'The Design column uses planetary positions when the Sun was about 88° behind its birth position. Usually shown in red, it describes the body and traits that may be less consciously recognized. This moment is calculated from solar position, not a fixed 88 calendar days before birth.',
-      '設計列根據出生前太陽位置回退約 88°時的天體位置計算，通常以紅色標示。在人類圖體系中，它描述身體層面、本人未必容易察覺的特質。這個時刻按太陽位置確定，並非固定提前 88 天。'
+  "design": {
+    "name": [
+      "设计",
+      "Design",
+      "設計"
+    ],
+    "reading": [
+      "设计列按出生前太阳在黄道上回退约 88° 的时刻计算，图上用红色标示。由于太阳视运行速度随季节略有变化，这个时刻大致落在出生前 87 至 92 天，并非固定提前 88 天。\n\n在人类图里，红色设计对应潜意识与身体层面的运作。如果把人生比作行车，红色就是承载你的这辆车：它有自己的物理结构、本能反应与行进轨迹，平时自动运转，往往身边的人比你自己更早看见。\n\n红色设计与黑色人格由磁单极连在同一辆车上，交由策略与内在权威掌舵。读图时既要接纳身体的自然节奏，也要把红黑两列放在一起，才看得清整张出生图的全貌。",
+      "The Design column uses planetary positions when the Sun was about 88° behind its birth position. Usually shown in red, it describes the body and traits that may be less consciously recognized. This moment is calculated from solar position, not a fixed 88 calendar days before birth.",
+      "設計列按出生前太陽在黃道上回退約 88° 的時刻計算，圖上用紅色標示。由於太陽視運行速度隨季節略有變化，這個時刻大致落在出生前 87 至 92 天，並非固定提前 88 天。\n\n在人類圖裡，紅色設計對應潛意識與身體層面的運作。如果把人生比作行車，紅色就是承載你的這輛車：它有自己的物理結構、本能反應與行進軌跡，平時自動運轉，往往身邊的人比你自己更早看見。\n\n紅色設計與黑色人格由磁單極連在同一輛車上，交由策略與內在權威掌舵。讀圖時既要接納身體的自然節奏，也要把紅黑兩列放在一起，才看得清整張出生圖的全貌。"
     ]
   },
-  personality: {
-    name: ['人格', 'Personality', '人格'],
-    reading: [
-      '人格列根据出生时刻的天体位置计算，通常以黑色标示。在人类图体系中，它描述本人较容易意识到和认同的特质。人格列与设计列共同构成出生图。',
-      'The Personality column uses planetary positions at birth. Usually shown in black, it describes traits a person may more readily recognize and identify with. Together with the Design column, it forms the birth chart.',
-      '人格列根據出生時刻的天體位置計算，通常以黑色標示。在人類圖體系中，它描述本人較容易意識到和認同的特質。人格列與設計列共同構成出生圖。'
+  "personality": {
+    "name": [
+      "人格",
+      "Personality",
+      "人格"
+    ],
+    "reading": [
+      "人格列按你出生那一刻的天体位置计算，图上用黑色标示。它对应意识层面的自己：你怎么看待自己、头脑里反复思索什么、平时愿意认同并主动向外界表达哪些特质，都落在这一列里。\n\n如果把人生比作行车，黑色人格就像坐在车里的乘客，擅长看风景、理解经历与做解说，却并不负责抢方向盘开车。乘客心里盘算的路线，和红色身体实际走出来的反应常常错开一截，这正是日常内耗与拉扯的常见来源。\n\n当方向盘交回策略与内在权威，乘客退回清醒观察的位置，黑色人格的理解与表达能力才能和红色身体默契配合。",
+      "The Personality column uses planetary positions at birth. Usually shown in black, it describes traits a person may more readily recognize and identify with. Together with the Design column, it forms the birth chart.",
+      "人格列按你出生那一刻的天體位置計算，圖上用黑色標示。它對應意識層面的自己：你怎麼看待自己、頭腦裡反覆思索什麼、平時願意認同並主動向外界表達哪些特質，都落在這一列裡。\n\n如果把人生比作行車，黑色人格就像坐在車裡的乘客，擅長看風景、理解經歷與做解說，卻並不負責搶方向盤開車。乘客心裡盤算的路線，和紅色身體實際走出來的反應常常錯開一截，這正是日常內耗與拉扯的常見來源。\n\n當方向盤交回策略與內在權威，乘客退回清醒觀察的位置，黑色人格的理解與表達能力才能和紅色身體默契配合。"
     ]
   },
-  transit: {
-    name: ['行运', 'Transit', '行運'],
-    reading: [
-  "Transit（行运）是太阳、月亮、交点和行星持续运行，在某一个具体时刻形成的临时激活。\n\n把这些天体位置映射到 BodyGraph（人体图）后，可以看到当时哪些 Gate（闸门）被临时激活；当行运与出生图叠加时，也可能暂时补全 Channel（通道），并让原本 Undefined / Open 的 Center（中心）在一段时间里形成临时定义。\n\n因此 Transit 更像一份不断变化的“能量天气”。\n\n它可以帮助观察：\n\n- 当前集体环境更容易出现什么主题；\n- 为什么某段时间突然出现平时不熟悉的情绪、想法、动力或压力；\n- 哪些体验来自临时激活，而不是出生图里持续稳定的结构；\n- 某些 Gate / Channel / Center 什么时候被暂时点亮。\n\nTransit 可以帮助觉察 Conditioning（制约），也让人体验自己本来没有固定定义的能量。\n\n但流日不会改写出生图，也不能取代 Strategy（策略）与 Inner Authority（内在权威）。\n\n可以观察天气，但“要不要做一个重大决定”，仍然回到自己的 Strategy 与 Authority。",
-  "Transits are temporary activations formed at a specific moment by the continual movement of the Sun, Moon, nodes, and planets.\n\nMapping these celestial positions onto the BodyGraph shows which Gates are temporarily activated at that moment. When overlaid with a birth chart, transits may also temporarily complete Channels and give an Undefined / Open Center temporary definition for a period of time.\n\nTransit is therefore like a continually changing form of energy weather.\n\nIt can help you observe:\n\n- Which themes are more likely to appear in the current collective environment;\n- Why unfamiliar emotions, thoughts, drives, or pressures suddenly arise during a certain period;\n- Which experiences come from temporary activation rather than the consistently stable structure of the birth chart;\n- When particular Gates / Channels / Centers are temporarily lit up.\n\nTransits can help you become aware of Conditioning and experience energy in which you have no fixed definition.\n\nBut transits do not rewrite the birth chart and cannot replace Strategy and Inner Authority.\n\nYou can observe the weather, but whether to make a major decision still comes back to your own Strategy and Authority.",
-  "Transit（行運）是太陽、月亮、交點和行星持續運行，在某一個具體時刻形成的臨時啟動。\n\n把這些天體位置映射到 BodyGraph（人體圖）後，可以看到當時哪些 Gate（閘門）被臨時啟動；當行運與出生圖疊加時，也可能暫時補全 Channel（通道），並讓原本 Undefined / Open 的 Center（中心）在一段時間裏形成臨時定義。\n\n因此 Transit 更像一份不斷變化的“能量天氣”。\n\n它可以幫助觀察：\n\n- 當前集體環境更容易出現什麼主題；\n- 爲什麼某段時間突然出現平時不熟悉的情緒、想法、動力或壓力；\n- 哪些體驗來自臨時啟動，而不是出生圖裏持續穩定的結構；\n- 某些 Gate / Channel / Center 什麼時候被暫時點亮。\n\nTransit 可以幫助覺察 Conditioning（制約），也讓人體驗自己本來沒有固定定義的能量。\n\n但流日不會改寫出生圖，也不能取代 Strategy（策略）與 Inner Authority（內在權威）。\n\n可以觀察天氣，但“要不要做一個重大決定”，仍然回到自己的 Strategy 與 Authority。"
-]
+  "transit": {
+    "name": [
+      "行运",
+      "Transit",
+      "行運"
+    ],
+    "reading": [
+      "行运按所选时刻太阳、月亮、南北交点与其他行星的实际位置计算，映射在人体图上形成临时激活。天体每天都在移动，点亮的闸门随之更换，因此行运就像一份不断变化的“能量天气”。\n\n把行运叠加到出生图上，你能清楚观察到几件事：\n\n- 这段时间集体环境里更容易浮现什么主题；\n- 为什么突然冒出平时不太熟悉的情绪、念头、冲劲或紧迫感；\n- 哪些空白中心因为行运补齐了另一端闸门，在一段时间内获得了临时定义；\n- 哪些波动属于外在流日制约，哪些才是自己本命图里稳定的结构。\n\n观察行运能帮你在波动里保持觉察，体验原本没有固定定义的能量。天气天天在变，出生图本身不会改写；遇上重大决定，依然回到自己的策略与内在权威。",
+      "Transits are temporary activations formed at a specific moment by the continual movement of the Sun, Moon, nodes, and planets.\n\nMapping these celestial positions onto the BodyGraph shows which Gates are temporarily activated at that moment. When overlaid with a birth chart, transits may also temporarily complete Channels and give an Undefined / Open Center temporary definition for a period of time.\n\nTransit is therefore like a continually changing form of energy weather.\n\nIt can help you observe:\n\n- Which themes are more likely to appear in the current collective environment;\n- Why unfamiliar emotions, thoughts, drives, or pressures suddenly arise during a certain period;\n- Which experiences come from temporary activation rather than the consistently stable structure of the birth chart;\n- When particular Gates / Channels / Centers are temporarily lit up.\n\nTransits can help you become aware of Conditioning and experience energy in which you have no fixed definition.\n\nBut transits do not rewrite the birth chart and cannot replace Strategy and Inner Authority.\n\nYou can observe the weather, but whether to make a major decision still comes back to your own Strategy and Authority.",
+      "流日（行運）按所選時刻太陽、月亮、南北交點與其他行星的實際位置計算，映射在人體圖上形成臨時啟動。天體每天都在移動，點亮的閘門隨之更換，因此它就像一份不斷變化的「能量天氣」。\n\n把流日疊加到出生圖上，你能清楚觀察到幾件事：\n\n- 這段時間集體環境裡更容易浮現什麼主題；\n- 為什麼突然冒出平時不太熟悉的情緒、念頭、衝勁或緊迫感；\n- 哪些空白中心因為流日補齊了另一端閘門，在一段時間內獲得了臨時定義；\n- 哪些波動屬於外在流日制約，哪些才是自己本命圖裡穩定的結構。\n\n觀察流日能幫你在波動裡保持覺察，體驗原本沒有固定定義的能量。天氣天天在變，出生圖本身不會改寫；遇上重大決定，依然回到自己的策略與內在權威。"
+    ]
   }
 };
 

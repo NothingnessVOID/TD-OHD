@@ -28,7 +28,7 @@ test('ID lookup comes from existing records and keeps separated foundation categ
 test('localized names, Summary and useful stable aliases are searchable',()=>{
  const old=getLocale();try{for(const locale of ['en','zh-CN','zh-Hant']){
   setLocale(locale,{persist:false});
-  assert.ok(searchReference(locale==='en'?'Sacral':locale==='zh-CN'?'骶骨':'薦骨','authority').some(e=>e.id==='hd.authority.sacral'));
+  assert.ok(searchReference(locale==='en'?'Sacral':locale==='zh-CN'?'荐骨':'薦骨','authority').some(e=>e.id==='hd.authority.sacral'));
   assert.ok(searchReference('1/3','profile').some(e=>e.id==='hd.profile.1-3'));
   assert.ok(searchReference('hope','variable').some(e=>e.id==='hd.variable.motivation.hope'));
   assert.ok(searchReference('transit','basic').some(e=>e.kind==='concept'&&e.id==='transit'));

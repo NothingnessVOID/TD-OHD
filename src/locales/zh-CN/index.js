@@ -39,7 +39,7 @@ export default {
     dreamConditioning: dream.zhDreamConditioning },
   content: { data: readings, text: readings.zhText, cross: readings.zhCross, bilingualGeneKeys: true },
   format: {
-    sensitivity: value => ({ Type: '类型', Authority: '权威', Profile: '人生角色', Definition: '定义', 'Incarnation Cross': '化身十字', Variable: '四箭头', Moon: '月亮闸门' })[value] || value,
+    sensitivity: value => ({ Type: '类型', Authority: '权威', Profile: '人生角色', Definition: '定义', 'Incarnation Cross': '轮回交叉', Variable: '四箭头', Moon: '月亮闸门' })[value] || value,
     list: items => items.join('、'),
     separated: (items, kind) => items.join(kind === 'channels' ? '；' : '、'),
     parentheses: value => '（' + value + '）',

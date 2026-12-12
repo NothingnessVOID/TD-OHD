@@ -61,7 +61,7 @@ export const DEFINITION_ZH = {
 
 export const CENTER_ZH = {
   "head": {
-    "name": "頭頂中心"
+    "name": "頭腦中心"
   },
   "ajna": {
     "name": "邏輯中心"
@@ -73,7 +73,7 @@ export const CENTER_ZH = {
     "name": "自我中心"
   },
   "heart": {
-    "name": "意志力中心（心臟／自我）"
+    "name": "意志力中心"
   },
   "sacral": {
     "name": "薦骨中心"

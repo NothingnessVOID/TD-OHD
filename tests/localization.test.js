@@ -15,7 +15,7 @@ import { getLocale, setLocale } from '../src/lib/i18n.js';
 function chinese(value, label) {
   assert.equal(typeof value, 'string', label);
   assert.match(value, /[\u3400-\u9fff]/u, label);
-  assert.doesNotMatch(value, /(?:查看英文原文|避免误造中文|缺乏统一授权|原文保留|荐骨|骸骨)/, label);
+  assert.doesNotMatch(value, /(?:查看英文原文|避免误造中文|缺乏统一授权|原文保留|骶骨|骸骨)/, label);
   assert.doesNotMatch(value, /\{\s*\d+\s*\}/, label);
   // Proper names and the engine's person markers are allowed; untranslated prose is not.
   assert.doesNotMatch(value.replace(/Solar Plexus|Human Design|Richard Rudd/g,''), /\b[A-Za-z]{3,}\s+[A-Za-z]{3,}\b/, label + ': ' + value);
@@ -57,7 +57,7 @@ test('source prose is preserved in the engine; localization affects display copi
   assert.equal(zh.zhText('Innocence'), '纯真');
   assert.equal(zh.HEXAGRAM_DESCRIPTIONS[25].name, '天雷无妄');
   assert.equal(zh.zhText('moon'), '月亮');
-  assert.equal(zh.zhText('Sacral Authority'), '骶骨权威');
+  assert.equal(zh.zhText('Sacral Authority'), '荐骨权威');
   assert.equal(zh.zhText('The Plane'), '物质界');
   assert.equal(zhChannel([2,14]), '脉动通道');
   assert.equal(zh.zhText('The Beat'), '脉动');
@@ -148,9 +148,9 @@ test('numbered SharpAstrology cross names translate in both Chinese locales with
   const cross = { name: 'Explanation 2', angleName: 'Right Angle', gates: [23, 43, 49, 4], fullName: 'Right Angle Cross of Explanation 2 (23/43 | 49/4)' };
   const original = JSON.stringify(cross);
   assert.equal(localeResources.en.content.cross(cross), cross.fullName);
-  assert.equal(zh.zhCross(cross), '右角化身十字之解释 2（23/43 | 49/4）');
+  assert.equal(zh.zhCross(cross), '右角轮回交叉之解释 2（23/43 | 49/4）');
   assert.equal(hant.zhCross(cross), '右角輪迴交叉之解釋 2（23/43 | 49/4）');
-  assert.equal(zh.zhCross({ ...cross, name: 'The Sphinx 4' }), '右角化身十字之斯芬克斯 4（23/43 | 49/4）');
+  assert.equal(zh.zhCross({ ...cross, name: 'The Sphinx 4' }), '右角轮回交叉之斯芬克斯 4（23/43 | 49/4）');
   assert.equal(hant.zhCross({ ...cross, name: 'The Sphinx 4' }), '右角輪迴交叉之斯芬克斯 4（23/43 | 49/4）');
   assert.equal(JSON.stringify(cross), original);
 });

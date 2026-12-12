@@ -196,7 +196,7 @@ test('vocabulary, date formats and chart data remain consistent across switching
   assert.equal(vocabulary.gateName(60), '限制');
   assert.equal(vocabulary.hexagramName(60), '水泽节');
   assert.equal(vocabulary.channelName([2,14]), '脉动通道');
-  assert.equal(vocabulary.authorityName('Sacral Authority'), '骶骨权威');
+  assert.equal(vocabulary.authorityName('Sacral Authority'), '荐骨权威');
   assert.equal(JSON.stringify(data), original);
   setLocale('en', { persist: false });
 });

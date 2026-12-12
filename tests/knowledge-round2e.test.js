@@ -42,7 +42,7 @@ test('Definition contexts use canonical CENTER_SHAPES and exact provided members
  }
 }));
 test('Cross Basics is independent and dynamic Cross carries identity, cards and jump only',()=>locales(l=>{
- const intro=getKnowledgeEntry(q('cross','introduction'));assert.equal(intro.name,{en:'Incarnation Cross','zh-CN':'Incarnation Cross（化身十字）','zh-Hant':'Incarnation Cross（化身十字）'}[l]);
+ const intro=getKnowledgeEntry(q('cross','introduction'));assert.equal(intro.name,{en:'Incarnation Cross','zh-CN':'轮回交叉','zh-Hant':'輪迴交叉'}[l]);
  const query={...q('cross','RightAngleCrossOfExplanation2'),cross:{rawId:'RightAngleCrossOfExplanation2',gates:[23,43,49,4],angle:'right',name:'Right Angle Cross of Explanation 2'}};
  const e=getKnowledgeEntry(query),h=renderKnowledgeDetail(query);assert.equal(e.summary,null);assert.equal(e.detail,null);assert.match(h,/data-knowledge-jump="hd.cross.introduction"/);assert.doesNotMatch(h,/knowledge-summary-callout|data-section="composition"|knowledge-missing/);assert.equal((h.match(/data-activation=/g)||[]).length,4);
 }));

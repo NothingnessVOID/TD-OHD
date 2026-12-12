@@ -10,7 +10,7 @@ const url = {
 };
 const scopeText = {
   en: { introduction:'Penta overview: group size and three-center structure', powerColumn:'Public descriptions of the Sacral → G and G → Throat sections; three G role-gate streams in the second section', contexts:'Family and small business', gate:'Penta gate topology', channel:'Penta channel pair in the BG5 course schedule' },
-  'zh-CN': { introduction:'Penta 总览：人数与三中心', powerColumn:'公开介绍中的骶骨 → G 与 G → 喉两段；后者提到 G 中心角色门的三条表达流', contexts:'家庭与小型商业', gate:'Penta 闸门拓扑', channel:'BG5 课程表列出的 Penta 门对' },
+  'zh-CN': { introduction:'Penta 总览：人数与三中心', powerColumn:'公开介绍中的荐骨 → G 与 G → 喉两段；后者提到 G 中心角色门的三条表达流', contexts:'家庭与小型商业', gate:'Penta 闸门拓扑', channel:'BG5 课程表列出的 Penta 门对' },
   'zh-Hant': { introduction:'Penta 總覽：人數與三中心', powerColumn:'公開介紹中的薦骨 → G 與 G → 喉兩段；後者提到 G 中心角色門的三條表達流', contexts:'家庭與小型商業', gate:'Penta 閘門拓撲', channel:'BG5 課程表列出的 Penta 門對' }
 };
 const evidence = (sourceIds, id) => ({ status: 'verified', sourceIds, scope: `${scopeText[getLocale()]?.[id.split(':')[0]] ?? scopeText.en[id.split(':')[0]]}${id.includes(':') ? ` ${id.split(':')[1]}` : ''}`, urls: sourceIds.map(source => url[source]) });
@@ -32,7 +32,7 @@ function structuralRecord(id, sourceIds, scope, properties) {
 }
 const structuralRecords = [
   structuralRecord('introduction', ['J1','B1'], '关键机制命题：3–5 人与三中心', { kind:'introduction' }),
-  structuralRecord('powerColumn', ['J1','P1','P2'], '关键机制命题：骶骨→G→喉', { kind:'powerColumn' }),
+  structuralRecord('powerColumn', ['J1','P1','P2'], '关键机制命题：荐骨→G→喉', { kind:'powerColumn' }),
   structuralRecord('contexts', ['J1'], '关键机制命题：家庭与小型商业', { kind:'contexts' }),
   ...PENTA_GATES.map(cell => structuralRecord(`gate:${cell.gate}`, ['B2'], `十二门：${cell.gate}`, { kind:'gate', ...cell })),
   ...PENTA_CHANNELS.map(channel => structuralRecord(`channel:${channel.channelId}`, ['B2'], `六通道：${channel.channelId}`, { kind:'channel', channelId:channel.channelId, gates:channel.gates, centers:channel.centers, displayOrder:channel.displayOrder }))
